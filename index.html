@@ -1,673 +1,434 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Painel Master Pro • Lane Alves Estética</title>
+    <title>Lane Alves Estética e Massoterapia • Aracaju</title>
+    <meta name="description" content="Massagem relaxante, modeladora, drenagem linfática e limpeza de pele em Aruana, Aracaju - SE.">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --adm-accent: #C77C84;
-            --adm-sidebar: #2C2122;
-            --adm-bg: #FAF5EE;
+            --accent: #C77C84;
+            --gold: #C6A467;
+            --bg-sand: #FAF5EE;
+            --card-bg: #FFFFFF;
+            --dark-text: #2C2122;
+            --muted-text: #7A6768;
+            --border-soft: #E9DDD0;
         }
+
         html, body {
             overflow-x: hidden;
-            font-family: 'Inter', sans-serif;
-            background-color: var(--adm-bg);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-sand);
+            color: var(--dark-text);
         }
-        .serif { font-family: 'Cormorant Garamond', serif; }
-        .card {
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(8px);
-            border: 1px solid #E9DDD0;
-            box-shadow: 0 8px 30px -12px rgba(44, 33, 34, 0.09);
-        }
-        .adm-sidebar { background-color: var(--adm-sidebar) !important; }
-        .adm-accent-bg { background-color: var(--adm-accent) !important; }
-        .adm-accent-text { color: var(--adm-accent) !important; }
 
-        .bg-style-dots {
-            background-image: radial-gradient(rgba(198, 164, 103, 0.16) 1px, transparent 1px);
-            background-size: 22px 22px;
-        }
-        .bg-style-grid {
+        .boutique-bg {
+            background-color: var(--bg-sand);
             background-image:
-                linear-gradient(to right, rgba(44, 33, 34, 0.035) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(44, 33, 34, 0.035) 1px, transparent 1px);
-            background-size: 24px 24px;
+                radial-gradient(circle at 8% 12%, rgba(199, 124, 132, 0.10) 0%, transparent 32%),
+                radial-gradient(circle at 92% 24%, rgba(198, 164, 103, 0.12) 0%, transparent 36%),
+                radial-gradient(circle at 18% 78%, rgba(198, 164, 103, 0.09) 0%, transparent 34%),
+                radial-gradient(circle at 86% 85%, rgba(199, 124, 132, 0.09) 0%, transparent 35%),
+                radial-gradient(rgba(198, 164, 103, 0.14) 1px, transparent 1px);
+            background-size: auto, auto, auto, auto, 28px 28px;
         }
-        .bg-style-gradient {
-            background-image: linear-gradient(135deg, rgba(199, 124, 132, 0.09) 0%, rgba(255, 255, 255, 0) 50%, rgba(198, 164, 103, 0.10) 100%);
-        }
-        .bg-style-plain { background-image: none; }
 
-        #login-screen {
-            position: relative;
-            background-color: #1A1314;
+        .serif { font-family: 'Cormorant Garamond', serif; }
+
+        .btn-rose {
+            background: linear-gradient(135deg, var(--accent) 0%, #B4656E 100%);
+            color: #FFFFFF;
+            box-shadow: 0 10px 24px -8px rgba(199, 124, 132, 0.55);
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+        .btn-rose:hover { transform: translateY(-1px); opacity: 0.95; }
+
+        .btn-outline-gold {
+            border: 1px solid var(--gold);
+            color: var(--dark-text);
+            background: rgba(255, 255, 255, 0.72);
+            transition: all 0.2s ease;
+        }
+        .btn-outline-gold:hover {
+            background: var(--gold);
+            color: #FFFFFF;
+        }
+
+        .boutique-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-soft);
+            box-shadow: 0 14px 36px -18px rgba(44, 33, 34, 0.14);
+        }
+
+        .gold-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(198, 164, 103, 0.65), transparent);
+        }
+
+        .logo-frame {
+            width: 46px;
+            height: 46px;
+            border-radius: 9999px;
+            border: 1.5px solid rgba(198, 164, 103, 0.6);
             overflow: hidden;
-        }
-        #login-bg-layer {
-            position: absolute;
-            inset: 0;
-            background-image: url('./logo.png');
-            background-size: cover;
-            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #FFFFFF;
             background-repeat: no-repeat;
-            transition: filter 0.2s ease, opacity 0.2s ease;
+            background-position: center;
+            background-size: cover;
+            flex-shrink: 0;
         }
-        #login-overlay-layer {
-            position: absolute;
-            inset: 0;
-            background: rgba(26, 19, 20, 0.58);
-            transition: background 0.2s ease;
-        }
-        .login-card-solid {
-            background: rgba(255, 255, 255, 0.96);
-            color: #2C2122;
-            border: 1px solid #E9DDD0;
-        }
-        .login-card-glass {
-            background: rgba(255, 255, 255, 0.16);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            color: #FFFFFF;
-            border: 1px solid rgba(255, 255, 255, 0.28);
-        }
-        .login-card-glass input {
-            background: rgba(255, 255, 255, 0.92) !important;
-            color: #2C2122 !important;
-        }
-        .login-card-glass label,
-        .login-card-glass p {
-            color: rgba(255, 255, 255, 0.88) !important;
-        }
-        .login-card-dark {
-            background: rgba(26, 19, 20, 0.92);
-            backdrop-filter: blur(10px);
-            color: #FFFFFF;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-        }
-        .login-card-dark input {
-            background: rgba(255, 255, 255, 0.08) !important;
-            border-color: rgba(255, 255, 255, 0.18) !important;
-            color: #FFFFFF !important;
-        }
-        .login-card-dark label,
-        .login-card-dark p {
-            color: rgba(255, 255, 255, 0.78) !important;
+        .logo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
         }
     </style>
 </head>
-<body class="text-[#2C2122] min-h-screen flex flex-col bg-style-dots">
+<body class="boutique-bg min-h-screen flex flex-col">
 
-    <div id="toast-box" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
-
-    <!-- MODAL DE RECORTE / EDIÇÃO DE FOTO -->
-    <div id="crop-modal" class="hidden fixed inset-0 z-[60] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-6 space-y-4 shadow-2xl">
-            <div class="flex items-center justify-between border-b border-[#E9DDD0] pb-3">
-                <div>
-                    <h3 class="font-bold text-base">Editar e Cortar Foto</h3>
-                    <p id="crop-slot-label" class="text-[11px] text-[#7A6768]">Ajuste o enquadramento antes de salvar</p>
-                </div>
-                <button onclick="closeCropModal()" class="p-2 rounded-xl hover:bg-[#FAF5EE] cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+    <!-- TELA DE MANUTENÇÃO -->
+    <div id="maintenance-screen" class="hidden fixed inset-0 z-[100] boutique-bg flex items-center justify-center p-6 text-center">
+        <div class="boutique-card rounded-[2rem] p-8 sm:p-10 max-w-md w-full space-y-5">
+            <div class="w-16 h-16 rounded-full mx-auto flex items-center justify-center border border-[#C6A467] text-[#C77C84]">
+                <i data-lucide="sparkles" class="w-7 h-7"></i>
             </div>
-            <div class="w-full h-[320px] sm:h-[380px] bg-[#2C2122] rounded-2xl overflow-hidden flex items-center justify-center">
-                <img id="crop-image" src="" alt="Prévia para recorte" class="max-w-full block">
-            </div>
-            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-                <div class="flex flex-wrap gap-1.5">
-                    <button onclick="setCropRatio(16/9)" class="px-2.5 py-1.5 rounded-lg bg-[#FAF5EE] hover:bg-[#E9DDD0] font-semibold cursor-pointer">16:9</button>
-                    <button onclick="setCropRatio(4/3)" class="px-2.5 py-1.5 rounded-lg bg-[#FAF5EE] hover:bg-[#E9DDD0] font-semibold cursor-pointer">4:3</button>
-                    <button onclick="setCropRatio(1)" class="px-2.5 py-1.5 rounded-lg bg-[#FAF5EE] hover:bg-[#E9DDD0] font-semibold cursor-pointer">1:1</button>
-                    <button onclick="setCropRatio(NaN)" class="px-2.5 py-1.5 rounded-lg bg-[#FAF5EE] hover:bg-[#E9DDD0] font-semibold cursor-pointer">Livre</button>
-                </div>
-                <div class="flex gap-1.5">
-                    <button onclick="cropper && cropper.zoom(0.1)" class="p-2 rounded-lg bg-[#FAF5EE] hover:bg-[#E9DDD0] cursor-pointer"><i data-lucide="zoom-in" class="w-4 h-4"></i></button>
-                    <button onclick="cropper && cropper.zoom(-0.1)" class="p-2 rounded-lg bg-[#FAF5EE] hover:bg-[#E9DDD0] cursor-pointer"><i data-lucide="zoom-out" class="w-4 h-4"></i></button>
-                    <button onclick="cropper && cropper.rotate(90)" class="p-2 rounded-lg bg-[#FAF5EE] hover:bg-[#E9DDD0] cursor-pointer"><i data-lucide="rotate-cw" class="w-4 h-4"></i></button>
-                </div>
-            </div>
-            <div class="flex justify-end gap-2 pt-2 border-t border-[#E9DDD0]">
-                <button onclick="closeCropModal()" class="px-4 py-2.5 rounded-xl bg-[#FAF5EE] text-xs font-bold cursor-pointer">Cancelar</button>
-                <button onclick="confirmCropAndSave()" class="px-5 py-2.5 rounded-xl adm-accent-bg text-white text-xs font-bold cursor-pointer shadow-md">Aplicar e Salvar Foto</button>
-            </div>
+            <h1 id="mnt-brand" class="serif text-4xl font-bold">Lane Alves</h1>
+            <p id="mnt-msg" class="text-sm text-[#7A6768]">Estamos em manutenção rápida. Agende seu horário pelo WhatsApp!</p>
+            <a id="mnt-wa" href="#" target="_blank" class="btn-rose inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold w-full">
+                <i data-lucide="message-circle" class="w-4 h-4"></i> Falar no WhatsApp
+            </a>
         </div>
     </div>
 
-    <!-- MODAL DE DETALHES DA CLIENTE -->
-    <div id="client-modal" class="hidden fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
-            <div class="flex items-start justify-between border-b border-[#E9DDD0] pb-3">
-                <div>
-                    <h3 id="cm-nome" class="font-bold text-xl">Nome da Cliente</h3>
-                    <p id="cm-sub" class="text-xs text-[#7A6768]">Ficha completa do agendamento</p>
-                </div>
-                <button onclick="closeClientModal()" class="p-2 rounded-xl hover:bg-[#FAF5EE] cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
-            </div>
-            <div class="grid grid-cols-2 gap-3 text-xs bg-[#FAF5EE] p-4 rounded-2xl border border-[#E9DDD0]">
-                <div><span class="text-[#7A6768] block text-[10px] uppercase font-bold">WhatsApp</span><strong id="cm-tel"></strong></div>
-                <div><span class="text-[#7A6768] block text-[10px] uppercase font-bold">Pagamento</span><strong id="cm-pag"></strong></div>
-                <div><span class="text-[#7A6768] block text-[10px] uppercase font-bold">Procedimento</span><strong id="cm-srv"></strong></div>
-                <div><span class="text-[#7A6768] block text-[10px] uppercase font-bold">Agenda</span><strong id="cm-agenda"></strong></div>
-                <div class="col-span-2 pt-2 border-t border-[#E9DDD0]">
-                    <span class="text-[#7A6768] block text-[10px] uppercase font-bold">Primeira vez?</span>
-                    <strong id="cm-primeira" class="text-[#C77C84]"></strong>
-                </div>
-                <div class="col-span-2 pt-2 border-t border-[#E9DDD0]">
-                    <span class="text-[#7A6768] block text-[10px] uppercase font-bold mb-1">Pré-avaliação</span>
-                    <p id="cm-pre" class="text-[#2C2122] leading-relaxed"></p>
-                </div>
-            </div>
-            <div class="space-y-1.5 text-xs">
-                <label class="font-bold block">Observações Internas (visível só no Admin)</label>
-                <textarea id="cm-notes" rows="3" placeholder="Ex.: Preferência por óleo de lavanda, pele sensível..." class="w-full bg-[#FAF5EE] border border-[#E9DDD0] rounded-xl px-3 py-2 focus:outline-none"></textarea>
-            </div>
-            <div class="flex flex-wrap justify-between items-center gap-2 pt-2 border-t border-[#E9DDD0]">
-                <a id="cm-wa-btn" href="#" target="_blank" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5">
-                    <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Chamar no WhatsApp
-                </a>
-                <button onclick="saveClientNotes()" class="px-5 py-2.5 rounded-xl adm-sidebar text-white text-xs font-bold cursor-pointer">Salvar Observações</button>
-            </div>
-        </div>
+    <!-- FAIXA DE AVISO SUPERIOR -->
+    <div id="promo-bar" class="bg-[#2C2122] text-[#F7ECE3] text-[11px] sm:text-xs py-2 px-4 text-center tracking-wide border-b border-[#C6A467]/40">
+        <span id="promo-text">Aruana, Aracaju - SE • Atendimento com hora marcada</span>
     </div>
 
-    <!-- TELA DE ENTRADA / LOGIN FIREBASE -->
-    <div id="login-screen" class="flex-1 flex items-center justify-center p-4">
-        <div id="login-bg-layer"></div>
-        <div id="login-overlay-layer"></div>
-
-        <div id="login-card" class="relative z-10 rounded-3xl p-8 max-w-sm w-full text-center space-y-6 shadow-2xl login-card-glass">
-            <div id="login-badge" class="w-16 h-16 rounded-2xl adm-sidebar text-[#F2C6CC] flex items-center justify-center mx-auto font-bold text-xl shadow-lg ring-2 ring-white/30">LA</div>
-            <div>
-                <h1 id="login-title-view" class="serif font-bold text-3xl leading-tight">Lane Alves Estética</h1>
-                <p id="login-sub-view" class="text-xs mt-1">Painel Master • Aracaju - SE</p>
-            </div>
-            <form onsubmit="event.preventDefault(); fazerLogin();" class="space-y-3.5 text-left">
-                <div>
-                    <label class="text-[11px] font-bold block mb-1">E-mail (Admin)</label>
-                    <input type="email" id="adm-user" required placeholder="seuemail@gmail.com" class="w-full border border-[#E9DDD0] rounded-xl px-4 py-2.5 text-sm focus:outline-none">
+    <!-- HEADER -->
+    <header class="sticky top-0 z-40 bg-[#FAF5EE]/90 backdrop-blur-md border-b border-[#E9DDD0]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+            <a href="#inicio" class="flex items-center gap-3 min-w-0">
+                <div class="logo-frame" id="header-logo-frame">
+                    <span id="header-logo-fallback" class="serif font-bold text-lg text-[#C77C84]">LA</span>
                 </div>
-                <div>
-                    <label class="text-[11px] font-bold block mb-1">Senha</label>
-                    <input type="password" id="adm-pass" required placeholder="••••••••" class="w-full border border-[#E9DDD0] rounded-xl px-4 py-2.5 text-sm focus:outline-none">
+                <div class="min-w-0">
+                    <span id="header-brand-name" class="serif font-bold text-2xl sm:text-[26px] leading-none block truncate">Lane Alves</span>
+                    <span id="header-brand-sub" class="text-[10px] uppercase tracking-[0.22em] text-[#7A6768] block mt-0.5 truncate">Estética e Massoterapia</span>
                 </div>
-                <button id="login-btn-view" type="submit" class="w-full py-3 rounded-xl adm-accent-bg hover:opacity-90 text-white font-semibold text-sm cursor-pointer transition-all shadow-lg">Entrar no Painel</button>
-            </form>
-        </div>
-    </div>
+            </a>
 
-    <!-- APP -->
-    <div id="admin-app" class="hidden flex-1 flex flex-col lg:flex-row min-h-screen">
-        <!-- SIDEBAR ESQUERDA -->
-        <aside class="w-full lg:w-64 adm-sidebar text-white flex flex-col shrink-0 lg:sticky lg:top-0 lg:h-screen shadow-xl z-30">
-            <div class="p-6 border-b border-white/10 flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl adm-accent-bg text-white flex items-center justify-center font-bold text-sm shrink-0 shadow">LA</div>
-                <div>
-                    <h1 id="sidebar-brand" class="serif font-bold text-xl leading-none">Lane Alves</h1>
-                    <p class="text-[10px] text-white/60 uppercase tracking-widest mt-0.5">CMS Master Pro</p>
-                </div>
-            </div>
-
-            <nav class="flex-1 p-3.5 space-y-1 overflow-y-auto text-xs font-medium">
-                <button onclick="switchTab('dashboard')" id="tab-dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl adm-accent-bg text-white cursor-pointer">
-                    <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Visão Geral
-                </button>
-                <button onclick="switchTab('agendamentos')" id="tab-agendamentos" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-white/70 hover:bg-white/10 hover:text-white cursor-pointer">
-                    <i data-lucide="calendar-check" class="w-4 h-4"></i> Agendamentos & Clientes
-                </button>
-                <div class="pt-3 pb-1 px-3 text-[10px] uppercase tracking-widest text-white/35 font-bold">Editor do Site</div>
-                <button onclick="switchTab('temas')" id="tab-temas" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-white/70 hover:bg-white/10 hover:text-white cursor-pointer">
-                    <i data-lucide="palette" class="w-4 h-4"></i> Tema, Fundo & Entrada
-                </button>
-                <button onclick="switchTab('textos')" id="tab-textos" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-white/70 hover:bg-white/10 hover:text-white cursor-pointer">
-                    <i data-lucide="file-text" class="w-4 h-4"></i> Marca, Contato & Local
-                </button>
-                <button onclick="switchTab('fotos')" id="tab-fotos" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-white/70 hover:bg-white/10 hover:text-white cursor-pointer">
-                    <i data-lucide="image" class="w-4 h-4"></i> Fotos, Corte & Logo
-                </button>
-                <button onclick="switchTab('servicos')" id="tab-servicos" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-white/70 hover:bg-white/10 hover:text-white cursor-pointer">
-                    <i data-lucide="sparkles" class="w-4 h-4"></i> Procedimentos
-                </button>
-                <button onclick="switchTab('depoimentos')" id="tab-depoimentos" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-white/70 hover:bg-white/10 hover:text-white cursor-pointer">
-                    <i data-lucide="message-square-quote" class="w-4 h-4"></i> Depoimentos & FAQ
-                </button>
-                <button onclick="switchTab('horarios')" id="tab-horarios" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-white/70 hover:bg-white/10 hover:text-white cursor-pointer">
-                    <i data-lucide="clock" class="w-4 h-4"></i> Horários
-                </button>
-                <button onclick="switchTab('funcoes')" id="tab-funcoes" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-white/70 hover:bg-white/10 hover:text-white cursor-pointer">
-                    <i data-lucide="sliders" class="w-4 h-4"></i> Funções do Site & SEO
-                </button>
-                <div class="pt-3 pb-1 px-3 text-[10px] uppercase tracking-widest text-white/35 font-bold">Sistema</div>
-                <button onclick="switchTab('config')" id="tab-config" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-white/70 hover:bg-white/10 hover:text-white cursor-pointer">
-                    <i data-lucide="shield" class="w-4 h-4"></i> Link & Backup
-                </button>
+            <nav class="hidden md:flex items-center gap-7 text-xs font-semibold uppercase tracking-widest text-[#5E4E4F]">
+                <a href="#procedimentos" class="hover:text-[#C77C84] transition-colors">Procedimentos</a>
+                <a href="#sobre" class="hover:text-[#C77C84] transition-colors">Sobre</a>
+                <a href="#depoimentos" class="hover:text-[#C77C84] transition-colors">Avaliações</a>
+                <a href="#faq" class="hover:text-[#C77C84] transition-colors">Dúvidas</a>
+                <a href="#agendar" class="btn-rose px-5 py-2.5 rounded-full text-[11px] font-bold tracking-widest">Agendar</a>
             </nav>
 
-            <div class="p-4 border-t border-white/10 space-y-2">
-                <a id="public-site-link" href="./index.html" target="_blank" rel="noopener noreferrer" onclick="return openPublicSite(event)" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center justify-center gap-2 transition-all">
-                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Abrir Site Público
-                </a>
-                <button onclick="logout()" class="w-full py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-600 text-rose-300 hover:text-white text-xs font-semibold cursor-pointer flex items-center justify-center gap-2 transition-all">
-                    <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Sair
-                </button>
-            </div>
-        </aside>
-
-        <!-- ÁREA PRINCIPAL -->
-        <div class="flex-1 flex flex-col min-w-0">
-            <header class="bg-white/90 backdrop-blur-md border-b border-[#E9DDD0] px-6 py-4 flex items-center justify-between gap-4 sticky top-0 z-20">
-                <div>
-                    <h2 id="page-title" class="font-bold text-xl text-[#2C2122]">Visão Geral</h2>
-                    <p class="text-[11px] text-[#7A6768]">Sincronizado com Firebase Auth & Firestore</p>
-                </div>
-                <div class="flex items-center gap-2">
-                    <button onclick="exportCSV()" class="hidden sm:flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-semibold cursor-pointer">
-                        <i data-lucide="sheet" class="w-3.5 h-3.5"></i> Excel (CSV)
-                    </button>
-                    <button onclick="exportBackup()" class="hidden sm:flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FAF5EE] hover:bg-[#E9DDD0] text-xs font-semibold cursor-pointer">
-                        <i data-lucide="download" class="w-3.5 h-3.5"></i> Backup
-                    </button>
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Online
-                    </span>
-                </div>
-            </header>
-
-            <main class="p-4 sm:p-6 lg:p-8 space-y-6 flex-1">
-                <!-- KPIs -->
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div class="card rounded-2xl p-5">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-[#7A6768]">Total Agendamentos</span>
-                        <div id="kpi-total" class="text-3xl font-bold mt-1">0</div>
-                    </div>
-                    <div class="card rounded-2xl p-5">
-                        <span class="text-[10px] font-bold uppercase tracking-wider adm-accent-text">Novos / Pendentes</span>
-                        <div id="kpi-novos" class="text-3xl font-bold adm-accent-text mt-1">0</div>
-                    </div>
-                    <div class="card rounded-2xl p-5">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Confirmados</span>
-                        <div id="kpi-confirmados" class="text-3xl font-bold text-emerald-700 mt-1">0</div>
-                    </div>
-                    <div class="card rounded-2xl p-5">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-[#7A6768]">Procedimentos Ativos</span>
-                        <div id="kpi-servicos" class="text-3xl font-bold mt-1">4</div>
-                    </div>
-                </div>
-
-                <!-- ABA: DASHBOARD -->
-                <section id="panel-dashboard" class="grid grid-cols-1 xl:grid-cols-12 gap-6">
-                    <div class="xl:col-span-5 card rounded-3xl p-5 flex flex-col">
-                        <div class="flex items-center justify-between mb-4">
-                            <div>
-                                <h3 class="font-bold text-sm">Últimos Agendamentos</h3>
-                                <p class="text-[11px] text-[#7A6768]">Clique em um nome para ver a ficha</p>
-                            </div>
-                            <button onclick="switchTab('agendamentos')" class="text-[11px] font-bold adm-accent-text hover:underline cursor-pointer">Ver todos →</button>
-                        </div>
-                        <div class="overflow-x-auto flex-1">
-                            <table class="w-full text-left border-collapse text-xs">
-                                <thead>
-                                    <tr class="border-b border-[#E9DDD0] text-[#7A6768] text-[10px] uppercase tracking-wider">
-                                        <th class="py-2 pr-2">Cliente</th>
-                                        <th class="py-2 px-2">Serviço</th>
-                                        <th class="py-2 px-2">Pag.</th>
-                                        <th class="py-2 pl-2 text-right">Status</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="dashboard-table-body" class="divide-y divide-[#FAF5EE]"></tbody>
-                            </table>
-                        </div>
-                    </div>
-
-                    <div class="xl:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div class="card rounded-3xl p-5 flex flex-col">
-                            <h3 class="font-bold text-sm">Pedidos por Procedimento</h3>
-                            <p class="text-[11px] text-[#7A6768] mb-4">Ranking dos mais procurados</p>
-                            <div class="relative flex-1 min-h-[240px]"><canvas id="chart-services"></canvas></div>
-                        </div>
-                        <div class="card rounded-3xl p-5 flex flex-col">
-                            <h3 class="font-bold text-sm">Formas de Pagamento</h3>
-                            <p class="text-[11px] text-[#7A6768] mb-4">Distribuição entre Pix e Cartões</p>
-                            <div class="relative flex-1 min-h-[240px]"><canvas id="chart-payments"></canvas></div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- ABA: AGENDAMENTOS -->
-                <section id="panel-agendamentos" class="hidden card rounded-3xl p-6 space-y-4">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <h2 class="font-bold text-lg">Solicitações Recebidas & Clientes</h2>
-                        <div class="flex flex-wrap gap-2">
-                            <input type="text" id="search-ag" oninput="renderAgendamentos()" placeholder="Buscar cliente, tel ou serviço..." class="bg-[#FAF5EE] border border-[#E9DDD0] rounded-xl px-3.5 py-2 text-xs">
-                            <select id="filter-ag-status" onchange="renderAgendamentos()" class="bg-[#FAF5EE] border border-[#E9DDD0] rounded-xl px-3 py-2 text-xs font-semibold">
-                                <option value="todos">Todos os Status</option>
-                                <option value="Novo Agendamento">Novos</option>
-                                <option value="Confirmado">Confirmados</option>
-                                <option value="Concluído">Concluídos</option>
-                                <option value="Cancelado">Cancelados</option>
-                            </select>
-                            <button onclick="exportCSV()" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold cursor-pointer">Exportar CSV</button>
-                        </div>
-                    </div>
-                    <div id="agendamentos-list" class="space-y-3"></div>
-                </section>
-
-                <!-- ABA: TEMA, FUNDO & PAINEL DE ENTRADA -->
-                <section id="panel-temas" class="hidden card rounded-3xl p-6 space-y-6">
-                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E9DDD0] pb-4">
-                        <div>
-                            <h2 class="font-bold text-lg">Tema, Fundo & Painel de Entrada</h2>
-                            <p class="text-xs text-[#7A6768]">Personalize as cores, o estilo do fundo e toda a tela de login.</p>
-                        </div>
-                        <button onclick="saveThemeColors()" class="px-5 py-2.5 rounded-xl adm-sidebar text-white text-xs font-bold cursor-pointer">Salvar Tudo</button>
-                    </div>
-
-                    <div>
-                        <h3 class="font-bold text-xs uppercase tracking-wider text-[#7A6768] mb-3">Temas Prontos (1 Clique)</h3>
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                            <button onclick="applyPresetTheme('#C77C84', '#FAF5EE', '#2C2122', '#C77C84', '#2C2122', '#FAF5EE')" class="p-3 rounded-2xl border border-[#E9DDD0] bg-[#FAF5EE] hover:border-[#C77C84] text-left cursor-pointer space-y-2">
-                                <div class="flex gap-1.5"><span class="w-5 h-5 rounded-full bg-[#C77C84]"></span><span class="w-5 h-5 rounded-full bg-[#C6A467]"></span><span class="w-5 h-5 rounded-full bg-[#FAF5EE] border"></span></div>
-                                <span class="font-bold block">Boutique Rose Gold</span>
-                            </button>
-                            <button onclick="applyPresetTheme('#B89146', '#FCFBF5', '#1C1915', '#B89146', '#1A1712', '#F5F2EA')" class="p-3 rounded-2xl border border-[#E9DDD0] bg-[#FAF5EE] hover:border-[#B89146] text-left cursor-pointer space-y-2">
-                                <div class="flex gap-1.5"><span class="w-5 h-5 rounded-full bg-[#B89146]"></span><span class="w-5 h-5 rounded-full bg-[#1A1712]"></span><span class="w-5 h-5 rounded-full bg-[#F5F2EA] border"></span></div>
-                                <span class="font-bold block">Luxo Dourado</span>
-                            </button>
-                            <button onclick="applyPresetTheme('#2F7A65', '#F7FAF9', '#142420', '#2F7A65', '#132620', '#EFF4F2')" class="p-3 rounded-2xl border border-[#E9DDD0] bg-[#FAF5EE] hover:border-[#2F7A65] text-left cursor-pointer space-y-2">
-                                <div class="flex gap-1.5"><span class="w-5 h-5 rounded-full bg-[#2F7A65]"></span><span class="w-5 h-5 rounded-full bg-[#132620]"></span><span class="w-5 h-5 rounded-full bg-[#EFF4F2] border"></span></div>
-                                <span class="font-bold block">Verde Spa</span>
-                            </button>
-                            <button onclick="applyPresetTheme('#7C5BA6', '#FAF8FC', '#1E1629', '#7C5BA6', '#1B1424', '#F3EFF7')" class="p-3 rounded-2xl border border-[#E9DDD0] bg-[#FAF5EE] hover:border-[#7C5BA6] text-left cursor-pointer space-y-2">
-                                <div class="flex gap-1.5"><span class="w-5 h-5 rounded-full bg-[#7C5BA6]"></span><span class="w-5 h-5 rounded-full bg-[#1B1424]"></span><span class="w-5 h-5 rounded-full bg-[#F3EFF7] border"></span></div>
-                                <span class="font-bold block">Roxo Lavanda</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="bg-[#FAF5EE] border border-[#E9DDD0] rounded-2xl p-5 space-y-4 text-xs">
-                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E9DDD0] pb-2">
-                            <h3 class="font-bold text-sm flex items-center gap-1.5"><i data-lucide="lock" class="w-4 h-4 adm-accent-text"></i> Editor do Painel de Entrada (Login)</h3>
-                            <button onclick="logout()" class="px-3 py-1.5 rounded-lg bg-white border border-[#E9DDD0] text-[11px] font-bold cursor-pointer">Ver Tela de Entrada</button>
-                        </div>
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                            <div>
-                                <label class="font-bold block mb-1">Título da Entrada</label>
-                                <input type="text" id="cfg-login-title" oninput="applyVisualStyles()" class="w-full bg-white border border-[#E9DDD0] rounded-xl px-3 py-2">
-                            </div>
-                            <div>
-                                <label class="font-bold block mb-1">Subtítulo</label>
-                                <input type="text" id="cfg-login-sub" oninput="applyVisualStyles()" class="w-full bg-white border border-[#E9DDD0] rounded-xl px-3 py-2">
-                            </div>
-                            <div>
-                                <label class="font-bold block mb-1">Sigla do Ícone</label>
-                                <input type="text" id="cfg-login-badge" maxlength="3" oninput="applyVisualStyles()" class="w-full bg-white border border-[#E9DDD0] rounded-xl px-3 py-2">
-                            </div>
-                            <div>
-                                <label class="font-bold block mb-1">Texto do Botão</label>
-                                <input type="text" id="cfg-login-btn" oninput="applyVisualStyles()" class="w-full bg-white border border-[#E9DDD0] rounded-xl px-3 py-2">
-                            </div>
-                            <div>
-                                <label class="font-bold block mb-1">Estilo do Card de Login</label>
-                                <select id="cfg-login-card-style" onchange="applyVisualStyles()" class="w-full bg-white border border-[#E9DDD0] rounded-xl px-3 py-2">
-                                    <option value="glass">Vidro Translúcido (Glass)</option>
-                                    <option value="solid">Claro Sólido</option>
-                                    <option value="dark">Escuro Luxo</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="font-bold block mb-1">Escurecer Fundo: <span id="lbl-overlay">58%</span></label>
-                                <input type="range" id="cfg-login-overlay" min="0" max="85" value="58" oninput="document.getElementById('lbl-overlay').textContent=this.value+'%';applyVisualStyles()" class="w-full">
-                            </div>
-                            <div>
-                                <label class="font-bold block mb-1">Desfoque do Fundo: <span id="lbl-blur">0px</span></label>
-                                <input type="range" id="cfg-login-blur" min="0" max="14" value="0" oninput="document.getElementById('lbl-blur').textContent=this.value+'px';applyVisualStyles()" class="w-full">
-                            </div>
-                            <div class="md:col-span-2">
-                                <label class="font-bold block mb-1">Trocar Foto de Fundo (padrão: ./logo.png)</label>
-                                <div class="flex flex-wrap gap-2 items-center">
-                                    <input type="file" accept="image/*" onchange="uploadLoginBg(this)" class="text-[11px]">
-                                    <input type="url" id="cfg-login-bg-url" placeholder="Ou cole URL da imagem..." onchange="siteConfig.loginBgImage=this.value.trim();applyVisualStyles()" class="flex-1 min-w-[180px] bg-white border border-[#E9DDD0] rounded-xl px-3 py-1.5">
-                                    <button onclick="resetLoginBg()" class="px-3 py-1.5 rounded-xl bg-white border border-[#E9DDD0] text-[11px] font-bold cursor-pointer">Usar logo.png</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
-                        <div class="bg-[#FAF5EE] border border-[#E9DDD0] rounded-2xl p-5 space-y-3 text-xs">
-                            <h3 class="font-bold text-sm border-b border-[#E9DDD0] pb-2">Cores do Site da Cliente (index.html)</h3>
-                            <div><label class="font-bold block mb-1">Cor Principal (Rose Gold)</label><input type="color" id="cfg-accent-color" value="#C77C84" class="w-full h-10 bg-white border border-[#E9DDD0] rounded-xl px-2 cursor-pointer"></div>
-                            <div><label class="font-bold block mb-1">Cor de Fundo (Areia)</label><input type="color" id="cfg-client-bg" value="#FAF5EE" class="w-full h-10 bg-white border border-[#E9DDD0] rounded-xl px-2 cursor-pointer"></div>
-                            <div><label class="font-bold block mb-1">Cor dos Cartões</label><input type="color" id="cfg-client-card" value="#FFFFFF" class="w-full h-10 bg-white border border-[#E9DDD0] rounded-xl px-2 cursor-pointer"></div>
-                            <div><label class="font-bold block mb-1">Cor Escura / Textos</label><input type="color" id="cfg-client-dark" value="#2C2122" class="w-full h-10 bg-white border border-[#E9DDD0] rounded-xl px-2 cursor-pointer"></div>
-                        </div>
-
-                        <div class="bg-[#FAF5EE] border border-[#E9DDD0] rounded-2xl p-5 space-y-3 text-xs">
-                            <h3 class="font-bold text-sm border-b border-[#E9DDD0] pb-2">Cores & Fundo do Painel Admin</h3>
-                            <div><label class="font-bold block mb-1">Cor de Destaque do Admin</label><input type="color" id="cfg-admin-accent" value="#C77C84" oninput="previewAdminColors()" class="w-full h-10 bg-white border border-[#E9DDD0] rounded-xl px-2 cursor-pointer"></div>
-                            <div><label class="font-bold block mb-1">Cor da Barra Lateral (Sidebar)</label><input type="color" id="cfg-admin-sidebar" value="#2C2122" oninput="previewAdminColors()" class="w-full h-10 bg-white border border-[#E9DDD0] rounded-xl px-2 cursor-pointer"></div>
-                            <div><label class="font-bold block mb-1">Cor de Fundo do Painel</label><input type="color" id="cfg-admin-bg" value="#FAF5EE" oninput="previewAdminColors()" class="w-full h-10 bg-white border border-[#E9DDD0] rounded-xl px-2 cursor-pointer"></div>
-                            <div>
-                                <label class="font-bold block mb-1">Estilo do Fundo do Admin</label>
-                                <select id="cfg-admin-bg-style" onchange="applyVisualStyles()" class="w-full bg-white border border-[#E9DDD0] rounded-xl px-3 py-2">
-                                    <option value="dots">Pontilhado Dourado Sutil</option>
-                                    <option value="grid">Grade Fina</option>
-                                    <option value="gradient">Gradiente Elegante</option>
-                                    <option value="plain">Liso Minimalista</option>
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- ABA: MARCA, CONTATO, INSTAGRAM & LOCALIZAÇÃO -->
-                <section id="panel-textos" class="hidden card rounded-3xl p-6 space-y-6">
-                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E9DDD0] pb-4">
-                        <div>
-                            <h2 class="font-bold text-lg">Marca, Contato, Instagram & Localização</h2>
-                            <p class="text-xs text-[#7A6768]">Cada informação organizada no seu devido bloco.</p>
-                        </div>
-                        <button onclick="saveTexts()" class="px-5 py-2.5 rounded-xl adm-sidebar text-white text-xs font-bold cursor-pointer">Salvar Tudo</button>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
-                        <div class="bg-[#FAF5EE] border border-[#E9DDD0] rounded-2xl p-4 space-y-3">
-                            <h3 class="font-bold text-sm flex items-center gap-1.5 border-b border-[#E9DDD0] pb-2"><i data-lucide="award" class="w-4 h-4 adm-accent-text"></i> Identidade & Marca</h3>
-                            <div><label class="font-bold block mb-1">Nome da Marca / Empresa</label><input type="text" id="cfg-brand-name" class="w-full bg-white border border-[#E9DDD0] rounded-xl px-3.5 py-2.5"></div>
-                            <div><label class="font-bold block mb-1">Subtítulo da Marca</label><input type="text" id="cfg-brand-sub" class="w-full bg-white border border-[#E9DDD0] rounded-xl px-3.5 py-2.5"></div>
-                            <div><label class="font-bold block mb-1">Faixa de Aviso / Promoção (Topo do Site)</label><input type="text" id="cfg-promo-banner" class="w-full bg-white border border-[#E9DDD0] rounded-xl px-3.5 py-2.5"></div>
-                        </div>
-                        <div class="bg-[#FAF5EE] border border-[#E9DDD0] rounded-2xl p-4 space-y-3">
-                            <h3 class="font-bold text-sm flex items-center gap-1.5 border-b border-[#E9DDD0] pb-2"><i data-lucide="phone" class="w-4 h-4 adm-accent-text"></i> Telefone, WhatsApp & Pix</h3>
-                            <div><label class="font-bold block mb-1">Telefone / WhatsApp Oficial (55 + DDD + número)</label><input type="text" id="cfg-whatsapp" class="w-full bg-white border border-[#E9DDD0] rounded-xl px-3.5 py-2.5"></div>
-                            <div><label class="font-bold block mb-1">Chave Pix da Clínica</label><input type="text" id="cfg-pix" class="w-full bg-white border border-[#E9DDD0] rounded-xl px-3.5 py-2.5"></div>
-                            <div><label class="font-bold block mb-1">Resumo de Horário (Topo)</label><input type="text" id="cfg-hours-short" class="w-full bg-white border border-[#E9DDD0] rounded-xl px-3.5 py-2.5"></div>
-                        </div>
-                        <div class="md:col-span-2 bg-[#FAF5EE] border border-[#E9DDD0] rounded-2xl p-4 space-y-3">
-                            <h3 class="font-bold text-sm flex items-center gap-1.5 border-b border-[#E9DDD0] pb-2"><i data-lucide="map-pin" class="w-4 h-4 adm-accent-text"></i> Instagram & Localização</h3>
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                                <div><label class="font-bold block mb-1">Instagram (@usuario ou link)</label><input type="text" id="cfg-instagram" placeholder="@lanealvesestetica" class="w-full bg-white border border-[#E9DDD0] rounded-xl px-3.5 py-2.5"></div>
-                                <div><label class="font-bold block mb-1">Link do Google Maps</label><input type="url" id="cfg-maps-url" class="w-full bg-white border border-[#E9DDD0] rounded-xl px-3.5 py-2.5"></div>
-                                <div class="md:col-span-2"><label class="font-bold block mb-1">Endereço Completo</label><input type="text" id="cfg-address" class="w-full bg-white border border-[#E9DDD0] rounded-xl px-3.5 py-2.5"></div>
-                            </div>
-                        </div>
-                        <div class="md:col-span-2 bg-[#FAF5EE] border border-[#E9DDD0] rounded-2xl p-4 space-y-3">
-                            <h3 class="font-bold text-sm flex items-center gap-1.5 border-b border-[#E9DDD0] pb-2"><i data-lucide="align-left" class="w-4 h-4 adm-accent-text"></i> Textos Principais do Site</h3>
-                            <div><label class="font-bold block mb-1">Descrição Principal (Hero)</label><textarea id="cfg-hero-desc" rows="2" class="w-full bg-white border border-[#E9DDD0] rounded-xl px-3.5 py-2.5"></textarea></div>
-                            <div><label class="font-bold block mb-1">Texto "Sobre a Clínica"</label><textarea id="cfg-about-text" rows="3" class="w-full bg-white border border-[#E9DDD0] rounded-xl px-3.5 py-2.5"></textarea></div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- ABA: FOTOS & LOGO -->
-                <section id="panel-fotos" class="hidden card rounded-3xl p-6 space-y-4">
-                    <div>
-                        <h2 class="font-bold text-lg">Fotos, Corte & Logo do Site</h2>
-                        <p class="text-xs text-[#7A6768]">Envie do celular/PC, corte no formato ideal, veja a prévia ou cole um link.</p>
-                    </div>
-                    <div id="media-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs"></div>
-                </section>
-
-                <!-- ABA: PROCEDIMENTOS -->
-                <section id="panel-servicos" class="hidden card rounded-3xl p-6 space-y-5">
-                    <div class="flex flex-wrap items-center justify-between gap-3">
-                        <div>
-                            <h2 class="font-bold text-lg">Gerenciar Procedimentos</h2>
-                            <p class="text-xs text-[#7A6768]">Adicione nome, preço, selo de destaque, benefícios e contraindicações.</p>
-                        </div>
-                        <div class="flex gap-2">
-                            <button onclick="addNewService()" class="px-4 py-2 rounded-xl adm-accent-bg text-white text-xs font-bold cursor-pointer">+ Adicionar</button>
-                            <button onclick="saveServices()" class="px-5 py-2 rounded-xl adm-sidebar text-white text-xs font-bold cursor-pointer">Salvar</button>
-                        </div>
-                    </div>
-                    <div id="services-editor-list" class="space-y-4"></div>
-                </section>
-
-                <!-- ABA: DEPOIMENTOS & FAQ -->
-                <section id="panel-depoimentos" class="hidden card rounded-3xl p-6 space-y-6">
-                    <div class="flex items-center justify-between border-b border-[#E9DDD0] pb-3">
-                        <h2 class="font-bold text-lg">Depoimentos & Perguntas Frequentes</h2>
-                        <button onclick="saveExtras()" class="px-5 py-2 rounded-xl adm-sidebar text-white text-xs font-bold cursor-pointer">Salvar</button>
-                    </div>
-                    <div class="space-y-3">
-                        <div class="flex justify-between items-center"><h3 class="font-bold text-sm">Depoimentos (incluindo os enviados pelo site)</h3><button onclick="addTestimonial()" class="text-xs font-bold adm-accent-text cursor-pointer">+ Novo</button></div>
-                        <div id="testimonials-editor" class="space-y-2.5 text-xs"></div>
-                    </div>
-                    <div class="space-y-3 pt-4 border-t border-[#E9DDD0]">
-                        <div class="flex justify-between items-center"><h3 class="font-bold text-sm">Perguntas Frequentes (FAQ)</h3><button onclick="addFaq()" class="text-xs font-bold adm-accent-text cursor-pointer">+ Nova Pergunta</button></div>
-                        <div id="faq-editor" class="space-y-2.5 text-xs"></div>
-                    </div>
-                </section>
-
-                <!-- ABA: HORÁRIOS -->
-                <section id="panel-horarios" class="hidden card rounded-3xl p-6 space-y-5">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <h2 class="font-bold text-lg">Horários do Agendamento</h2>
-                            <p class="text-xs text-[#7A6768]">Separe os horários por vírgula (ex: 09:00, 10:00, 11:00).</p>
-                        </div>
-                        <button onclick="saveSchedule()" class="px-5 py-2.5 rounded-xl adm-sidebar text-white text-xs font-bold cursor-pointer">Salvar Horários</button>
-                    </div>
-                    <div class="space-y-4 text-xs">
-                        <div><label class="font-bold block mb-1">Manhã</label><input type="text" id="sch-manha" class="w-full bg-[#FAF5EE] border border-[#E9DDD0] rounded-xl px-3.5 py-2.5 font-mono"></div>
-                        <div><label class="font-bold block mb-1">Tarde</label><input type="text" id="sch-tarde" class="w-full bg-[#FAF5EE] border border-[#E9DDD0] rounded-xl px-3.5 py-2.5 font-mono"></div>
-                        <div><label class="font-bold block mb-1">Sábado</label><input type="text" id="sch-sabado" class="w-full bg-[#FAF5EE] border border-[#E9DDD0] rounded-xl px-3.5 py-2.5 font-mono"></div>
-                    </div>
-                </section>
-
-                <!-- ABA: FUNÇÕES DO SITE & SEO -->
-                <section id="panel-funcoes" class="hidden card rounded-3xl p-6 space-y-6 text-xs">
-                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E9DDD0] pb-4">
-                        <div>
-                            <h2 class="font-bold text-lg">Funções Extras do Site & SEO</h2>
-                            <p class="text-xs text-[#7A6768]">Ative recursos extras e configure como o site aparece no Google e no WhatsApp.</p>
-                        </div>
-                        <button onclick="saveSiteFeatures()" class="px-5 py-2.5 rounded-xl adm-sidebar text-white text-xs font-bold cursor-pointer">Salvar Funções</button>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="bg-[#FAF5EE] border border-[#E9DDD0] rounded-2xl p-4 space-y-3">
-                            <h3 class="font-bold text-sm">Recursos Ativos no Site</h3>
-                            <label class="flex items-center gap-2 font-semibold cursor-pointer">
-                                <input type="checkbox" id="cfg-show-promo"> Exibir faixa de aviso/promoção no topo
-                            </label>
-                            <label class="flex items-center gap-2 font-semibold cursor-pointer">
-                                <input type="checkbox" id="cfg-show-wa-float"> Exibir botão flutuante do WhatsApp
-                            </label>
-                            <label class="flex items-center gap-2 font-semibold cursor-pointer text-rose-700">
-                                <input type="checkbox" id="cfg-maintenance-mode"> Ativar Modo Manutenção (site fechado)
-                            </label>
-                            <div>
-                                <label class="font-bold block mb-1">Mensagem de Manutenção</label>
-                                <input type="text" id="cfg-maintenance-msg" class="w-full bg-white border border-[#E9DDD0] rounded-xl px-3 py-2">
-                            </div>
-                        </div>
-
-                        <div class="bg-[#FAF5EE] border border-[#E9DDD0] rounded-2xl p-4 space-y-3">
-                            <h3 class="font-bold text-sm">WhatsApp Automático & Política</h3>
-                            <div>
-                                <label class="font-bold block mb-1">Mensagem padrão do botão WhatsApp</label>
-                                <input type="text" id="cfg-wa-msg" class="w-full bg-white border border-[#E9DDD0] rounded-xl px-3 py-2">
-                            </div>
-                            <div>
-                                <label class="font-bold block mb-1">Política de Cancelamento / Agendamento</label>
-                                <textarea id="cfg-cancel-policy" rows="3" class="w-full bg-white border border-[#E9DDD0] rounded-xl px-3 py-2"></textarea>
-                            </div>
-                        </div>
-
-                        <div class="md:col-span-2 bg-[#FAF5EE] border border-[#E9DDD0] rounded-2xl p-4 space-y-3">
-                            <h3 class="font-bold text-sm">SEO (Google & Compartilhamento)</h3>
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                                <div>
-                                    <label class="font-bold block mb-1">Título da Aba (SEO Title)</label>
-                                    <input type="text" id="cfg-seo-title" class="w-full bg-white border border-[#E9DDD0] rounded-xl px-3 py-2">
-                                </div>
-                                <div>
-                                    <label class="font-bold block mb-1">Descrição (Meta Description)</label>
-                                    <input type="text" id="cfg-seo-desc" class="w-full bg-white border border-[#E9DDD0] rounded-xl px-3 py-2">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- ABA: LINK DO SITE & BACKUP -->
-                <section id="panel-config" class="hidden card rounded-3xl p-6 space-y-6">
-                    <div class="space-y-3 max-w-lg pb-4 border-b border-[#E9DDD0]">
-                        <h2 class="font-bold text-lg">Link do Site Público</h2>
-                        <p class="text-xs text-[#7A6768]">Define qual página o botão <strong>"Abrir Site Público"</strong> da barra lateral vai abrir.</p>
-                        <input type="url" id="cfg-public-url" placeholder="Ex: ./index.html" class="w-full bg-[#FAF5EE] border border-[#E9DDD0] rounded-xl px-3.5 py-2.5 text-sm">
-                        <button onclick="savePublicUrl()" class="px-5 py-2.5 rounded-xl adm-accent-bg text-white text-xs font-bold cursor-pointer">Salvar Link do Site</button>
-                    </div>
-                    <div class="pt-1 space-y-3">
-                        <h3 class="font-bold text-sm">Importar / Exportar Dados</h3>
-                        <div class="flex flex-wrap gap-2">
-                            <button onclick="exportBackup()" class="px-4 py-2 rounded-xl bg-[#FAF5EE] border border-[#E9DDD0] text-xs font-bold cursor-pointer">Exportar Backup (JSON)</button>
-                            <label class="px-4 py-2 rounded-xl bg-[#FAF5EE] border border-[#E9DDD0] text-xs font-bold cursor-pointer">
-                                Importar Backup (JSON)
-                                <input type="file" accept=".json" onchange="importBackup(this)" class="hidden">
-                            </label>
-                        </div>
-                    </div>
-                    <div class="pt-4 border-t border-[#E9DDD0]">
-                        <h3 class="font-bold text-sm text-rose-700 mb-1">Restaurar Padrão</h3>
-                        <p class="text-xs text-[#7A6768] mb-3">Volta todos os textos, cores, fotos e serviços para o padrão original.</p>
-                        <button onclick="resetAllConfig()" class="px-4 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold cursor-pointer">Restaurar Padrão</button>
-                    </div>
-                </section>
-            </main>
+            <a href="#agendar" class="md:hidden btn-rose px-4 py-2 rounded-full text-xs font-semibold shrink-0">Agendar</a>
         </div>
-    </div>
+    </header>
+
+    <!-- HERO -->
+    <section id="inicio" class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-16 lg:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-[#C6A467]/50 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9E7B41]">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    <span id="hero-hours">Seg–Sex 09h às 19h • Sáb 09h às 13h</span>
+                </div>
+
+                <h1 class="serif font-bold text-5xl sm:text-6xl leading-[1.05] text-[#2C2122]">
+                    Cuidado que <em class="text-[#C77C84] font-semibold">acolhe</em> e realça sua beleza natural
+                </h1>
+
+                <p id="hero-desc" class="text-sm sm:text-base text-[#7A6768] leading-relaxed max-w-xl mx-auto lg:mx-0">
+                    Protocolos personalizados de massoterapia e estética facial e corporal em Aruana — pensados para aliviar tensões, renovar sua pele e valorizar sua autoestima.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
+                    <a href="#agendar" class="btn-rose w-full sm:w-auto px-8 py-3.5 rounded-full text-sm font-semibold inline-flex items-center justify-center gap-2">
+                        <i data-lucide="calendar-heart" class="w-4 h-4"></i> Agendar Meu Horário
+                    </a>
+                    <a href="#procedimentos" class="btn-outline-gold w-full sm:w-auto px-7 py-3.5 rounded-full text-sm font-semibold inline-flex items-center justify-center gap-2">
+                        Ver Procedimentos
+                    </a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-6 relative">
+                <div class="absolute -inset-3 rounded-[2.5rem] border border-[#C6A467]/45 pointer-events-none hidden sm:block"></div>
+                <div class="boutique-card rounded-[2rem] overflow-hidden aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5] relative">
+                    <img id="hero-photo" src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80" alt="Lane Alves Estética" class="w-full h-full object-cover">
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#2C2122]/70 via-[#2C2122]/20 to-transparent p-6 text-white">
+                        <p class="serif text-2xl font-semibold">Experiência de Spa Boutique</p>
+                        <p class="text-xs text-white/85">Atendimento individualizado e ambiente acolhedor</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="max-w-5xl mx-auto px-6"><div class="gold-line"></div></div>
+
+    <!-- PROCEDIMENTOS -->
+    <section id="procedimentos" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 space-y-10">
+        <div class="text-center max-w-2xl mx-auto space-y-2">
+            <span class="text-[11px] font-bold uppercase tracking-[0.25em] text-[#C6A467]">Menu de Experiências</span>
+            <h2 class="serif font-bold text-4xl sm:text-5xl text-[#2C2122]">Nossos Procedimentos</h2>
+            <p class="text-sm text-[#7A6768]">Escolha o cuidado ideal para o seu corpo e sua pele.</p>
+        </div>
+
+        <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre" class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+        <div class="boutique-card rounded-[2rem] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-5">
+                <div class="rounded-[1.5rem] overflow-hidden aspect-[4/4] border border-[#E9DDD0]">
+                    <img id="about-photo" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80" alt="Sobre Lane Alves" class="w-full h-full object-cover">
+                </div>
+            </div>
+            <div class="lg:col-span-7 space-y-4">
+                <span class="text-[11px] font-bold uppercase tracking-[0.25em] text-[#C6A467]">Sobre Nós</span>
+                <h2 id="about-title" class="serif font-bold text-4xl text-[#2C2122]">Lane Alves Estética</h2>
+                <p id="about-text" class="text-sm sm:text-base text-[#7A6768] leading-relaxed">
+                    À frente da Lane Alves Estética e Massoterapia, cada atendimento é conduzido com escuta atenta, planejamento individualizado e foco em resultados que respeitam o ritmo do seu corpo e da sua pele.
+                </p>
+                <div class="grid grid-cols-2 gap-4 pt-3 text-xs">
+                    <div class="p-4 rounded-2xl bg-[#FAF5EE] border border-[#E9DDD0]">
+                        <strong class="block text-[#2C2122] font-bold mb-1">Atendimento Exclusivo</strong>
+                        <span class="text-[#7A6768]">Hora marcada e foco total em você.</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-[#FAF5EE] border border-[#E9DDD0]">
+                        <strong class="block text-[#2C2122] font-bold mb-1">Protocolo Seguro</strong>
+                        <span class="text-[#7A6768]">Pré-avaliação antes de cada sessão.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS + FORMULÁRIO DE OPINIÃO DA CLIENTE -->
+    <section id="depoimentos" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 space-y-8">
+        <div class="text-center space-y-2">
+            <span class="text-[11px] font-bold uppercase tracking-[0.25em] text-[#C6A467]">Carinho de Quem Já Veio</span>
+            <h2 class="serif font-bold text-4xl text-[#2C2122]">Avaliações das Clientes</h2>
+        </div>
+
+        <div id="testimonials-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+        <div class="text-center pt-2">
+            <button type="button" onclick="toggleReviewForm()" class="btn-outline-gold px-6 py-3 rounded-full text-xs font-bold uppercase tracking-widest inline-flex items-center gap-2 cursor-pointer">
+                <i data-lucide="pen-line" class="w-3.5 h-3.5"></i> Deixar minha avaliação
+            </button>
+        </div>
+
+        <div id="review-form-card" class="hidden max-w-2xl mx-auto boutique-card rounded-[1.75rem] p-6 sm:p-8 space-y-4">
+            <div class="text-center space-y-1">
+                <h3 class="serif font-bold text-3xl text-[#2C2122]">Conte como foi sua experiência</h3>
+                <p class="text-xs text-[#7A6768]">Sua opinião é muito importante para nós e aparece logo acima.</p>
+            </div>
+            <form onsubmit="event.preventDefault(); enviarAvaliacao();" class="space-y-4 text-xs sm:text-sm">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="font-semibold block mb-1 text-[#5E4E4F]">Seu Nome e Bairro *</label>
+                        <input type="text" id="rev-author" required placeholder="Ex: Ana P., Aruana" class="w-full bg-[#FAF5EE] border border-[#E9DDD0] rounded-xl px-4 py-3 focus:outline-none focus:border-[#C77C84]">
+                    </div>
+                    <div>
+                        <label class="font-semibold block mb-1 text-[#5E4E4F]">Sua Nota *</label>
+                        <select id="rev-rating" class="w-full bg-[#FAF5EE] border border-[#E9DDD0] rounded-xl px-4 py-3 focus:outline-none focus:border-[#C77C84]">
+                            <option value="5">⭐⭐⭐⭐⭐ (5 - Excelente)</option>
+                            <option value="4">⭐⭐⭐⭐ (4 - Muito boa)</option>
+                            <option value="3">⭐⭐⭐ (3 - Boa)</option>
+                            <option value="2">⭐⭐ (2 - Regular)</option>
+                            <option value="1">⭐ (1 - Precisa melhorar)</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="font-semibold block mb-1 text-[#5E4E4F]">Sua Opinião *</label>
+                    <textarea id="rev-text" rows="3" required placeholder="Conte o que você mais gostou no atendimento..." class="w-full bg-[#FAF5EE] border border-[#E9DDD0] rounded-xl px-4 py-3 focus:outline-none focus:border-[#C77C84]"></textarea>
+                </div>
+                <div class="flex flex-wrap justify-end gap-2">
+                    <button type="button" onclick="toggleReviewForm()" class="px-5 py-2.5 rounded-full bg-[#FAF5EE] border border-[#E9DDD0] text-xs font-semibold cursor-pointer">Cancelar</button>
+                    <button type="submit" class="btn-rose px-6 py-2.5 rounded-full text-xs font-bold cursor-pointer">Publicar Avaliação</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- AGENDAMENTO -->
+    <section id="agendar" class="max-w-4xl mx-auto px-4 sm:px-6 py-14">
+        <div class="boutique-card rounded-[2rem] p-6 sm:p-10 space-y-6">
+            <div class="text-center space-y-2">
+                <span class="text-[11px] font-bold uppercase tracking-[0.25em] text-[#C6A467]">Reserve seu Momento</span>
+                <h2 class="serif font-bold text-4xl text-[#2C2122]">Agendamento Online</h2>
+                <p class="text-xs sm:text-sm text-[#7A6768]">Preencha os dados abaixo e confirme direto no nosso WhatsApp.</p>
+            </div>
+
+            <form id="booking-form" onsubmit="event.preventDefault(); enviarAgendamento();" class="space-y-4 text-xs sm:text-sm">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="font-semibold block mb-1 text-[#5E4E4F]">Seu Nome *</label>
+                        <input type="text" id="ag-nome" required placeholder="Ex: Maria Clara" class="w-full bg-[#FAF5EE] border border-[#E9DDD0] rounded-xl px-4 py-3 focus:outline-none focus:border-[#C77C84]">
+                    </div>
+                    <div>
+                        <label class="font-semibold block mb-1 text-[#5E4E4F]">WhatsApp *</label>
+                        <input type="tel" id="ag-tel" required placeholder="(79) 99999-9999" class="w-full bg-[#FAF5EE] border border-[#E9DDD0] rounded-xl px-4 py-3 focus:outline-none focus:border-[#C77C84]">
+                    </div>
+                </div>
+
+                <div class="bg-[#FAF5EE] border border-[#E9DDD0] rounded-2xl p-4 space-y-2">
+                    <span class="font-semibold block text-[#5E4E4F]">É a sua primeira vez na clínica? *</span>
+                    <div class="flex flex-wrap gap-4 text-xs sm:text-sm">
+                        <label class="inline-flex items-center gap-2 cursor-pointer">
+                            <input type="radio" name="ag-primeira-vez" value="Sim, é minha primeira vez" checked class="accent-[#C77C84]">
+                            <span>Sim, é minha primeira vez</span>
+                        </label>
+                        <label class="inline-flex items-center gap-2 cursor-pointer">
+                            <input type="radio" name="ag-primeira-vez" value="Não, já sou cliente" class="accent-[#C77C84]">
+                            <span>Não, já sou cliente</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="font-semibold block mb-1 text-[#5E4E4F]">Procedimento *</label>
+                        <select id="ag-servico" required class="w-full bg-[#FAF5EE] border border-[#E9DDD0] rounded-xl px-4 py-3 focus:outline-none focus:border-[#C77C84]"></select>
+                    </div>
+                    <div>
+                        <label class="font-semibold block mb-1 text-[#5E4E4F]">Forma de Pagamento *</label>
+                        <select id="ag-pag" class="w-full bg-[#FAF5EE] border border-[#E9DDD0] rounded-xl px-4 py-3 focus:outline-none focus:border-[#C77C84]">
+                            <option value="Pix">Pix</option>
+                            <option value="Cartão de Crédito">Cartão de Crédito</option>
+                            <option value="Cartão de Débito">Cartão de Débito</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="font-semibold block mb-1 text-[#5E4E4F]">Dia Preferido</label>
+                        <input type="date" id="ag-dia" class="w-full bg-[#FAF5EE] border border-[#E9DDD0] rounded-xl px-4 py-3 focus:outline-none focus:border-[#C77C84]">
+                    </div>
+                    <div>
+                        <label class="font-semibold block mb-1 text-[#5E4E4F]">Turno</label>
+                        <select id="ag-turno" onchange="renderHorarios()" class="w-full bg-[#FAF5EE] border border-[#E9DDD0] rounded-xl px-4 py-3 focus:outline-none focus:border-[#C77C84]">
+                            <option value="Manhã">Manhã</option>
+                            <option value="Tarde">Tarde</option>
+                            <option value="Sábado">Sábado</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="font-semibold block mb-1 text-[#5E4E4F]">Horário</label>
+                        <select id="ag-horario" class="w-full bg-[#FAF5EE] border border-[#E9DDD0] rounded-xl px-4 py-3 focus:outline-none focus:border-[#C77C84]"></select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-[#E9DDD0]">
+                    <div>
+                        <label class="font-semibold block mb-1 text-[#5E4E4F]">Objetivo principal</label>
+                        <input type="text" id="ag-objetivo" placeholder="Ex: relaxar, reduzir inchaço..." class="w-full bg-[#FAF5EE] border border-[#E9DDD0] rounded-xl px-3.5 py-2.5">
+                    </div>
+                    <div>
+                        <label class="font-semibold block mb-1 text-[#5E4E4F]">Alguma alergia?</label>
+                        <select id="ag-alergia" class="w-full bg-[#FAF5EE] border border-[#E9DDD0] rounded-xl px-3.5 py-2.5">
+                            <option value="Não">Não</option>
+                            <option value="Sim">Sim (informar no WhatsApp)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="font-semibold block mb-1 text-[#5E4E4F]">Gestante / Pós-operatório?</label>
+                        <select id="ag-gestante" class="w-full bg-[#FAF5EE] border border-[#E9DDD0] rounded-xl px-3.5 py-2.5">
+                            <option value="Não">Não</option>
+                            <option value="Sim">Sim</option>
+                        </select>
+                    </div>
+                </div>
+
+                <p id="cancel-policy-view" class="text-[11px] text-[#7A6768] text-center pt-1"></p>
+
+                <button type="submit" class="btn-rose w-full py-4 rounded-full text-sm font-bold flex items-center justify-center gap-2 cursor-pointer">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i> Confirmar Agendamento no WhatsApp
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+        <div class="text-center space-y-1">
+            <span class="text-[11px] font-bold uppercase tracking-[0.25em] text-[#C6A467]">Tire suas Dúvidas</span>
+            <h2 class="serif font-bold text-3xl sm:text-4xl text-[#2C2122]">Perguntas Frequentes</h2>
+        </div>
+        <div id="faq-list" class="space-y-3"></div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer class="mt-auto bg-[#2C2122] text-[#F7ECE3] border-t border-[#C6A467]/40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-8 text-xs">
+            <div class="space-y-3">
+                <div class="flex items-center gap-3">
+                    <div class="logo-frame" id="footer-logo-frame">
+                        <span id="footer-logo-fallback" class="serif font-bold text-lg text-[#C77C84]">LA</span>
+                    </div>
+                    <div>
+                        <p id="footer-brand-name" class="serif text-2xl font-bold leading-none">Lane Alves</p>
+                        <p id="footer-brand-sub" class="text-[10px] uppercase tracking-[0.2em] text-[#C6A467] mt-0.5">Estética e Massoterapia</p>
+                    </div>
+                </div>
+                <p id="footer-address" class="text-white/75 leading-relaxed">Rua Cantor Ismar Barreto Doria, nº 154 — Aruana, Aracaju - SE</p>
+            </div>
+
+            <div class="space-y-2.5">
+                <h4 class="font-bold uppercase tracking-widest text-[#C6A467]">Contato & Localização</h4>
+                <p><strong>WhatsApp:</strong> <span id="footer-wa-text">(79) 98845-0258</span></p>
+                <p><strong>Pix:</strong> <span id="footer-pix">A enviar no WhatsApp</span></p>
+                <div class="flex flex-wrap gap-2 pt-2">
+                    <a id="footer-ig" href="#" target="_blank" class="hidden px-3.5 py-2 rounded-full bg-white/10 hover:bg-[#C77C84] transition-colors inline-flex items-center gap-1.5">
+                        <i data-lucide="instagram" class="w-3.5 h-3.5"></i> Instagram
+                    </a>
+                    <a id="footer-maps" href="#" target="_blank" class="px-3.5 py-2 rounded-full bg-white/10 hover:bg-[#C6A467] transition-colors inline-flex items-center gap-1.5">
+                        <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Como Chegar
+                    </a>
+                </div>
+            </div>
+
+            <div class="space-y-2.5">
+                <h4 class="font-bold uppercase tracking-widest text-[#C6A467]">Horário de Atendimento</h4>
+                <p id="footer-hours" class="text-white/80">Seg–Sex 09h às 19h • Sáb 09h às 13h</p>
+                <p class="text-white/50 pt-4">© 2026 Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOTÃO FLUTUANTE WHATSAPP -->
+    <a id="wa-float-btn" href="#" target="_blank" aria-label="Falar no WhatsApp"
+       class="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-xl flex items-center justify-center transition-transform hover:scale-105">
+        <i data-lucide="message-circle" class="w-7 h-7"></i>
+    </a>
 
     <script>
         const CONFIG_KEY = "lane_site_config_v2";
         const MEDIA_KEY  = "lane_site_media_v1";
-
-        const tabTitles = {
-            dashboard: 'Visão Geral',
-            agendamentos: 'Agendamentos & Clientes',
-            temas: 'Tema, Fundo & Entrada',
-            textos: 'Marca, Contato & Localização',
-            fotos: 'Fotos, Corte & Logo',
-            servicos: 'Procedimentos',
-            depoimentos: 'Depoimentos & FAQ',
-            horarios: 'Horários',
-            funcoes: 'Funções do Site & SEO',
-            config: 'Link & Backup'
-        };
 
         const defaultConfig = {
             brandName: "Lane Alves",
             brandSub: "Estética e Massoterapia",
             whatsapp: "5579988450258",
             pixKey: "A enviar no WhatsApp",
-            publicSiteUrl: "./index.html",
             promoBanner: "Aruana, Aracaju - SE • Atendimento com hora marcada",
             instagram: "",
             mapsUrl: "https://www.google.com/maps/search/?api=1&query=Rua+Cantor+Ismar+Barreto+Doria+154+Aruana+Aracaju+SE",
@@ -675,18 +436,6 @@
             clientBg: "#FAF5EE",
             clientCard: "#FFFFFF",
             clientDark: "#2C2122",
-            adminAccent: "#C77C84",
-            adminSidebar: "#2C2122",
-            adminBg: "#FAF5EE",
-            adminBgStyle: "dots",
-            loginTitle: "Lane Alves Estética",
-            loginSub: "Painel Master • Aracaju - SE",
-            loginBadge: "LA",
-            loginBtn: "Entrar no Painel",
-            loginCardStyle: "glass",
-            loginBgImage: "./logo.png",
-            loginOverlay: 58,
-            loginBlur: 0,
             showPromo: true,
             showWaFloat: true,
             maintenanceMode: false,
@@ -720,693 +469,358 @@
             }
         };
 
-        let siteConfig = JSON.parse(JSON.stringify(defaultConfig));
-        let agendamentos = [];
-        let chartServices = null, chartPayments = null;
-        let cropper = null, currentCropKey = null, currentClientId = null;
+        let cfg = JSON.parse(JSON.stringify(defaultConfig));
+        let media = {};
 
-        function applyAdminColorsToDOM(accent, sidebar, bg) {
-            document.documentElement.style.setProperty('--adm-accent', accent || '#C77C84');
-            document.documentElement.style.setProperty('--adm-sidebar', sidebar || '#2C2122');
-            document.documentElement.style.setProperty('--adm-bg', bg || '#FAF5EE');
-        }
+        function applyLogoUnique(frameId, fallbackId, src) {
+            const frame = document.getElementById(frameId);
+            const fallback = document.getElementById(fallbackId);
+            if (!frame) return;
+            frame.style.backgroundImage = 'none';
+            const oldImg = frame.querySelector('img');
+            if (oldImg) oldImg.remove();
 
-        function applyVisualStyles() {
-            const bgLayer = document.getElementById('login-bg-layer');
-            const ovLayer = document.getElementById('login-overlay-layer');
-            const card = document.getElementById('login-card');
-
-            const imgSrc = siteConfig.loginBgImage || './logo.png';
-            const overlayVal = document.getElementById('cfg-login-overlay')?.value ?? siteConfig.loginOverlay ?? 58;
-            const blurVal = document.getElementById('cfg-login-blur')?.value ?? siteConfig.loginBlur ?? 0;
-            const cardStyle = document.getElementById('cfg-login-card-style')?.value || siteConfig.loginCardStyle || 'glass';
-
-            if (bgLayer) {
-                bgLayer.style.backgroundImage = `url('${imgSrc}')`;
-                bgLayer.style.filter = `blur(${blurVal}px)`;
+            if (src) {
+                if (fallback) fallback.style.display = 'none';
+                const img = document.createElement('img');
+                img.src = src;
+                img.alt = cfg.brandName || 'Logo';
+                img.onerror = () => {
+                    img.remove();
+                    if (fallback) fallback.style.display = 'block';
+                };
+                frame.appendChild(img);
+            } else {
+                if (fallback) fallback.style.display = 'block';
             }
-            if (ovLayer) {
-                ovLayer.style.background = `rgba(26, 19, 20, ${overlayVal / 100})`;
+        }
+
+        function renderStars(count) {
+            const n = Math.min(5, Math.max(1, Number(count) || 5));
+            let html = '';
+            for (let i = 1; i <= 5; i++) {
+                html += `<i data-lucide="star" class="w-4 h-4 ${i <= n ? 'fill-current text-[#C6A467]' : 'text-[#E9DDD0]'}"></i>`;
             }
-            if (card) {
-                card.classList.remove('login-card-glass', 'login-card-solid', 'login-card-dark');
-                card.classList.add(`login-card-${cardStyle}`);
-            }
-
-            const title = document.getElementById('cfg-login-title')?.value || siteConfig.loginTitle || 'Lane Alves Estética';
-            const sub = document.getElementById('cfg-login-sub')?.value || siteConfig.loginSub || 'Painel Master • Aracaju - SE';
-            const badge = document.getElementById('cfg-login-badge')?.value || siteConfig.loginBadge || 'LA';
-            const btn = document.getElementById('cfg-login-btn')?.value || siteConfig.loginBtn || 'Entrar no Painel';
-
-            if (document.getElementById('login-title-view')) document.getElementById('login-title-view').textContent = title;
-            if (document.getElementById('login-sub-view')) document.getElementById('login-sub-view').textContent = sub;
-            if (document.getElementById('login-badge')) document.getElementById('login-badge').textContent = badge;
-            if (document.getElementById('login-btn-view')) document.getElementById('login-btn-view').textContent = btn;
-
-            const bgStyle = document.getElementById('cfg-admin-bg-style')?.value || siteConfig.adminBgStyle || 'dots';
-            document.body.classList.remove('bg-style-dots', 'bg-style-grid', 'bg-style-gradient', 'bg-style-plain');
-            document.body.classList.add(`bg-style-${bgStyle}`);
+            return html;
         }
 
-        function uploadLoginBg(input) {
-            const file = input.files && input.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                siteConfig.loginBgImage = e.target.result;
-                applyVisualStyles();
-                persistConfig();
-                toast('Foto de fundo da tela de entrada atualizada!');
-            };
-            reader.readAsDataURL(file);
+        function renderTestimonials() {
+            const list = cfg.testimonials || defaultConfig.testimonials;
+            document.getElementById('testimonials-grid').innerHTML = list.map(t => `
+                <div class="boutique-card rounded-3xl p-6 space-y-3">
+                    <div class="flex gap-1">${renderStars(t.rating || 5)}</div>
+                    <p class="serif italic text-xl text-[#2C2122] leading-snug">“${t.text}”</p>
+                    <p class="text-[11px] font-bold uppercase tracking-widest text-[#7A6768]">— ${t.author}</p>
+                </div>`).join('');
+            if (window.lucide) lucide.createIcons();
         }
 
-        function resetLoginBg() {
-            siteConfig.loginBgImage = './logo.png';
-            if (document.getElementById('cfg-login-bg-url')) document.getElementById('cfg-login-bg-url').value = '';
-            applyVisualStyles();
-            persistConfig();
-            toast('Fundo restaurado para logo.png!');
+        function toggleReviewForm() {
+            document.getElementById('review-form-card').classList.toggle('hidden');
         }
 
-        function previewAdminColors() {
-            applyAdminColorsToDOM(
-                document.getElementById('cfg-admin-accent').value,
-                document.getElementById('cfg-admin-sidebar').value,
-                document.getElementById('cfg-admin-bg').value
-            );
+        function enviarAvaliacao() {
+            const author = document.getElementById('rev-author').value.trim();
+            const rating = Number(document.getElementById('rev-rating').value) || 5;
+            const text = document.getElementById('rev-text').value.trim();
+            if (!author || !text) return;
+
+            if (!Array.isArray(cfg.testimonials)) cfg.testimonials = [];
+            cfg.testimonials.unshift({ author, text, rating });
+            localStorage.setItem(CONFIG_KEY, JSON.stringify(cfg));
+
+            document.getElementById('rev-author').value = '';
+            document.getElementById('rev-text').value = '';
+            document.getElementById('rev-rating').value = '5';
+            document.getElementById('review-form-card').classList.add('hidden');
+            renderTestimonials();
+            alert('Obrigada! Sua avaliação foi publicada com sucesso.');
         }
 
-        function applyPresetTheme(cAcc, cBg, cDark, aAcc, aSide, aBg) {
-            document.getElementById('cfg-accent-color').value = cAcc;
-            document.getElementById('cfg-client-bg').value = cBg;
-            document.getElementById('cfg-client-dark').value = cDark;
-            document.getElementById('cfg-admin-accent').value = aAcc;
-            document.getElementById('cfg-admin-sidebar').value = aSide;
-            document.getElementById('cfg-admin-bg').value = aBg;
-            previewAdminColors();
-            toast('Prévia do tema aplicada! Clique em "Salvar Tudo".');
-        }
-
-        function saveThemeColors() {
-            siteConfig.accentColor = document.getElementById('cfg-accent-color').value;
-            siteConfig.clientBg = document.getElementById('cfg-client-bg').value;
-            siteConfig.clientCard = document.getElementById('cfg-client-card').value;
-            siteConfig.clientDark = document.getElementById('cfg-client-dark').value;
-            siteConfig.adminAccent = document.getElementById('cfg-admin-accent').value;
-            siteConfig.adminSidebar = document.getElementById('cfg-admin-sidebar').value;
-            siteConfig.adminBg = document.getElementById('cfg-admin-bg').value;
-            siteConfig.adminBgStyle = document.getElementById('cfg-admin-bg-style').value;
-
-            siteConfig.loginTitle = document.getElementById('cfg-login-title').value.trim();
-            siteConfig.loginSub = document.getElementById('cfg-login-sub').value.trim();
-            siteConfig.loginBadge = document.getElementById('cfg-login-badge').value.trim();
-            siteConfig.loginBtn = document.getElementById('cfg-login-btn').value.trim();
-            siteConfig.loginCardStyle = document.getElementById('cfg-login-card-style').value;
-            siteConfig.loginOverlay = Number(document.getElementById('cfg-login-overlay').value);
-            siteConfig.loginBlur = Number(document.getElementById('cfg-login-blur').value);
-
-            applyAdminColorsToDOM(siteConfig.adminAccent, siteConfig.adminSidebar, siteConfig.adminBg);
-            applyVisualStyles();
-            persistConfig();
-            renderCharts();
-            toast('Tema, fundo e painel de entrada salvos!');
-        }
-
-        function saveSiteFeatures() {
-            siteConfig.showPromo = document.getElementById('cfg-show-promo').checked;
-            siteConfig.showWaFloat = document.getElementById('cfg-show-wa-float').checked;
-            siteConfig.maintenanceMode = document.getElementById('cfg-maintenance-mode').checked;
-            siteConfig.maintenanceMsg = document.getElementById('cfg-maintenance-msg').value.trim();
-            siteConfig.waDefaultMsg = document.getElementById('cfg-wa-msg').value.trim();
-            siteConfig.cancelPolicy = document.getElementById('cfg-cancel-policy').value.trim();
-            siteConfig.seoTitle = document.getElementById('cfg-seo-title').value.trim();
-            siteConfig.seoDesc = document.getElementById('cfg-seo-desc').value.trim();
-            persistConfig();
-            toast('Funções extras e SEO salvos!');
-        }
-
-        function openPublicSite(e) {
-            e.preventDefault();
-            const url = (siteConfig.publicSiteUrl || './index.html').trim();
-            window.open(url, '_blank', 'noopener,noreferrer');
-            return false;
-        }
-
-        function savePublicUrl() {
-            const url = document.getElementById('cfg-public-url').value.trim() || './index.html';
-            siteConfig.publicSiteUrl = url;
-            document.getElementById('public-site-link').href = url;
-            persistConfig();
-            toast('Link do site público atualizado!');
-        }
-
-        function toast(msg, isErr = false) {
-            const box = document.getElementById('toast-box');
-            const el = document.createElement('div');
-            el.className = isErr
-                ? 'pointer-events-auto bg-rose-700 text-white px-4 py-3 rounded-xl shadow-lg text-xs font-semibold'
-                : 'pointer-events-auto adm-sidebar text-white px-4 py-3 rounded-xl shadow-lg text-xs font-semibold border border-white/15';
-            el.textContent = msg;
-            box.appendChild(el);
-            setTimeout(() => el.remove(), 3200);
-        }
-
-        function switchTab(tab) {
-            Object.keys(tabTitles).forEach(t => {
-                const panel = document.getElementById(`panel-${t}`);
-                const btn = document.getElementById(`tab-${t}`);
-                if (panel) panel.classList.toggle('hidden', t !== tab);
-                if (btn) btn.className = t === tab
-                    ? 'nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl adm-accent-bg text-white cursor-pointer'
-                    : 'nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-white/70 hover:bg-white/10 hover:text-white cursor-pointer';
-            });
-            document.getElementById('page-title').textContent = tabTitles[tab] || 'Painel Master';
-            if (tab === 'dashboard') renderCharts();
-        }
-
-        function loadAll() {
+        function renderSite() {
             try {
                 const saved = JSON.parse(localStorage.getItem(CONFIG_KEY) || 'null');
-                if (saved) siteConfig = { ...defaultConfig, ...saved };
+                if (saved) cfg = { ...defaultConfig, ...saved };
             } catch (e) {}
-            try { agendamentos = JSON.parse(localStorage.getItem('lane_agendamentos') || '[]'); } catch (e) { agendamentos = []; }
-
-            applyAdminColorsToDOM(siteConfig.adminAccent, siteConfig.adminSidebar, siteConfig.adminBg);
-            document.getElementById('sidebar-brand').textContent = siteConfig.brandName || 'Lane Alves';
-            document.getElementById('public-site-link').href = siteConfig.publicSiteUrl || './index.html';
-            document.getElementById('cfg-public-url').value = siteConfig.publicSiteUrl || './index.html';
-
-            document.getElementById('cfg-accent-color').value = siteConfig.accentColor || '#C77C84';
-            document.getElementById('cfg-client-bg').value = siteConfig.clientBg || '#FAF5EE';
-            document.getElementById('cfg-client-card').value = siteConfig.clientCard || '#FFFFFF';
-            document.getElementById('cfg-client-dark').value = siteConfig.clientDark || '#2C2122';
-            document.getElementById('cfg-admin-accent').value = siteConfig.adminAccent || '#C77C84';
-            document.getElementById('cfg-admin-sidebar').value = siteConfig.adminSidebar || '#2C2122';
-            document.getElementById('cfg-admin-bg').value = siteConfig.adminBg || '#FAF5EE';
-            document.getElementById('cfg-admin-bg-style').value = siteConfig.adminBgStyle || 'dots';
-
-            document.getElementById('cfg-login-title').value = siteConfig.loginTitle || 'Lane Alves Estética';
-            document.getElementById('cfg-login-sub').value = siteConfig.loginSub || 'Painel Master • Aracaju - SE';
-            document.getElementById('cfg-login-badge').value = siteConfig.loginBadge || 'LA';
-            document.getElementById('cfg-login-btn').value = siteConfig.loginBtn || 'Entrar no Painel';
-            document.getElementById('cfg-login-card-style').value = siteConfig.loginCardStyle || 'glass';
-            document.getElementById('cfg-login-overlay').value = siteConfig.loginOverlay ?? 58;
-            document.getElementById('lbl-overlay').textContent = (siteConfig.loginOverlay ?? 58) + '%';
-            document.getElementById('cfg-login-blur').value = siteConfig.loginBlur ?? 0;
-            document.getElementById('lbl-blur').textContent = (siteConfig.loginBlur ?? 0) + 'px';
-
-            document.getElementById('cfg-show-promo').checked = siteConfig.showPromo !== false;
-            document.getElementById('cfg-show-wa-float').checked = siteConfig.showWaFloat !== false;
-            document.getElementById('cfg-maintenance-mode').checked = !!siteConfig.maintenanceMode;
-            document.getElementById('cfg-maintenance-msg').value = siteConfig.maintenanceMsg || '';
-            document.getElementById('cfg-wa-msg').value = siteConfig.waDefaultMsg || '';
-            document.getElementById('cfg-cancel-policy').value = siteConfig.cancelPolicy || '';
-            document.getElementById('cfg-seo-title').value = siteConfig.seoTitle || '';
-            document.getElementById('cfg-seo-desc').value = siteConfig.seoDesc || '';
-
-            document.getElementById('cfg-brand-name').value = siteConfig.brandName || '';
-            document.getElementById('cfg-brand-sub').value = siteConfig.brandSub || '';
-            document.getElementById('cfg-whatsapp').value = siteConfig.whatsapp || '';
-            document.getElementById('cfg-pix').value = siteConfig.pixKey || '';
-            document.getElementById('cfg-address').value = siteConfig.address || '';
-            document.getElementById('cfg-hours-short').value = siteConfig.hoursShort || '';
-            document.getElementById('cfg-promo-banner').value = siteConfig.promoBanner || '';
-            document.getElementById('cfg-instagram').value = siteConfig.instagram || '';
-            document.getElementById('cfg-maps-url').value = siteConfig.mapsUrl || '';
-            document.getElementById('cfg-hero-desc').value = siteConfig.heroDesc || '';
-            document.getElementById('cfg-about-text').value = siteConfig.aboutText || '';
-
-            document.getElementById('sch-manha').value = (siteConfig.schedule['Manhã'] || []).join(', ');
-            document.getElementById('sch-tarde').value = (siteConfig.schedule['Tarde'] || []).join(', ');
-            document.getElementById('sch-sabado').value = (siteConfig.schedule['Sábado'] || []).join(', ');
-
-            applyVisualStyles();
-            renderAgendamentos();
-            renderMediaCards();
-            renderServicesEditor();
-            renderExtrasEditor();
-            renderCharts();
-        }
-
-        function persistConfig() {
-            localStorage.setItem(CONFIG_KEY, JSON.stringify(siteConfig));
-        }
-
-        function saveTexts() {
-            siteConfig.brandName = document.getElementById('cfg-brand-name').value.trim();
-            siteConfig.brandSub = document.getElementById('cfg-brand-sub').value.trim();
-            siteConfig.whatsapp = document.getElementById('cfg-whatsapp').value.replace(/\D/g, '');
-            siteConfig.pixKey = document.getElementById('cfg-pix').value.trim();
-            siteConfig.address = document.getElementById('cfg-address').value.trim();
-            siteConfig.hoursShort = document.getElementById('cfg-hours-short').value.trim();
-            siteConfig.promoBanner = document.getElementById('cfg-promo-banner').value.trim();
-            siteConfig.instagram = document.getElementById('cfg-instagram').value.trim();
-            siteConfig.mapsUrl = document.getElementById('cfg-maps-url').value.trim();
-            siteConfig.heroDesc = document.getElementById('cfg-hero-desc').value.trim();
-            siteConfig.aboutText = document.getElementById('cfg-about-text').value.trim();
-            document.getElementById('sidebar-brand').textContent = siteConfig.brandName || 'Lane Alves';
-            persistConfig();
-            toast('Marca, contato, Instagram e localização salvos!');
-        }
-
-        function renderMediaCards() {
-            const media = JSON.parse(localStorage.getItem(MEDIA_KEY) || '{}');
-            const slots = [
-                { key: 'logo', label: 'Logo da Empresa' },
-                { key: 'hero', label: 'Foto de Destaque (Hero)' },
-                { key: 'about', label: 'Foto da Seção Sobre' },
-                ...siteConfig.services.map(s => ({ key: s.photoKey, label: `Foto: ${s.title}` }))
-            ];
-            document.getElementById('media-cards-grid').innerHTML = slots.map(s => `
-                <div class="bg-[#FAF5EE] border border-[#E9DDD0] rounded-2xl p-4 space-y-2.5">
-                    <div class="aspect-[16/9] rounded-xl bg-[#EFE6DA] overflow-hidden flex items-center justify-center relative group">
-                        ${media[s.key] ? `<img src="${media[s.key]}" class="w-full h-full object-cover">` : `<span class="text-[11px] text-[#7A6768]">Sem foto personalizada</span>`}
-                    </div>
-                    <label class="font-bold block">${s.label}</label>
-                    <input type="file" accept="image/*" onchange="openCropFromFile('${s.key}', '${s.label}', this)" class="w-full text-[11px]">
-                    <div class="flex gap-1.5">
-                        ${media[s.key] ? `<button onclick="openCropFromExisting('${s.key}', '${s.label}')" class="flex-1 py-1.5 rounded-lg adm-sidebar text-white text-[11px] font-semibold cursor-pointer">Editar / Cortar</button>` : ''}
-                        ${media[s.key] ? `<button onclick="removeMedia('${s.key}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-700 text-[11px] font-semibold cursor-pointer">Remover</button>` : ''}
-                    </div>
-                    <input type="url" value="${media[s.key] && media[s.key].startsWith('http') ? media[s.key] : ''}" placeholder="Ou cole URL..." onchange="saveMediaUrl('${s.key}', this.value)" class="w-full bg-white border border-[#E9DDD0] rounded-lg px-2.5 py-1.5 text-[11px]">
-                </div>`).join('');
-        }
-
-        function openCropModal(key, label, src) {
-            currentCropKey = key;
-            document.getElementById('crop-slot-label').textContent = `Editando: ${label}`;
-            const img = document.getElementById('crop-image');
-            img.src = src;
-            document.getElementById('crop-modal').classList.remove('hidden');
-            if (window.lucide) lucide.createIcons();
-            if (cropper) cropper.destroy();
-            setTimeout(() => {
-                cropper = new Cropper(img, {
-                    aspectRatio: key === 'logo' ? 1 : 16 / 9,
-                    viewMode: 1,
-                    autoCropArea: 0.9,
-                    responsive: true
-                });
-            }, 80);
-        }
-
-        function openCropFromFile(key, label, input) {
-            const file = input.files && input.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (e) => openCropModal(key, label, e.target.result);
-            reader.readAsDataURL(file);
-            input.value = '';
-        }
-
-        function openCropFromExisting(key, label) {
-            const media = JSON.parse(localStorage.getItem(MEDIA_KEY) || '{}');
-            if (!media[key]) return;
-            openCropModal(key, label, media[key]);
-        }
-
-        function setCropRatio(ratio) { if (cropper) cropper.setAspectRatio(ratio); }
-        function closeCropModal() {
-            document.getElementById('crop-modal').classList.add('hidden');
-            if (cropper) { cropper.destroy(); cropper = null; }
-        }
-        function confirmCropAndSave() {
-            if (!cropper || !currentCropKey) return;
             try {
-                const canvas = cropper.getCroppedCanvas({ maxWidth: 1200, maxHeight: 1200 });
-                const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
-                const media = JSON.parse(localStorage.getItem(MEDIA_KEY) || '{}');
-                media[currentCropKey] = dataUrl;
-                localStorage.setItem(MEDIA_KEY, JSON.stringify(media));
-                renderMediaCards();
-                closeCropModal();
-                toast('Foto cortada e salva com sucesso!');
-            } catch (err) { toast('Não foi possível cortar.', true); }
-        }
-        function removeMedia(key) {
-            const media = JSON.parse(localStorage.getItem(MEDIA_KEY) || '{}');
-            delete media[key];
-            localStorage.setItem(MEDIA_KEY, JSON.stringify(media));
-            renderMediaCards();
-            toast('Foto removida.');
-        }
-        function saveMediaUrl(key, url) {
-            const media = JSON.parse(localStorage.getItem(MEDIA_KEY) || '{}');
-            if (url.trim()) media[key] = url.trim(); else delete media[key];
-            localStorage.setItem(MEDIA_KEY, JSON.stringify(media));
-            renderMediaCards();
-            toast(`Link de "${key}" salvo!`);
-        }
+                media = JSON.parse(localStorage.getItem(MEDIA_KEY) || '{}');
+            } catch (e) { media = {}; }
 
-        function renderServicesEditor() {
-            document.getElementById('kpi-servicos').textContent = siteConfig.services.filter(s => s.active !== false).length;
-            document.getElementById('services-editor-list').innerHTML = siteConfig.services.map((s, idx) => `
-                <div class="bg-[#FAF5EE] border border-[#E9DDD0] rounded-2xl p-4 space-y-3 text-xs">
-                    <div class="flex flex-wrap justify-between items-center gap-2">
-                        <div class="flex items-center gap-2">
-                            <span class="font-bold text-sm">Procedimento #${idx + 1}</span>
-                            <label class="inline-flex items-center gap-1 text-[11px] font-semibold text-[#5E4E4F] cursor-pointer">
-                                <input type="checkbox" ${s.active !== false ? 'checked' : ''} onchange="siteConfig.services[${idx}].active=this.checked;document.getElementById('kpi-servicos').textContent=siteConfig.services.filter(x=>x.active!==false).length"> Ativo
-                            </label>
+            if (cfg.accentColor) document.documentElement.style.setProperty('--accent', cfg.accentColor);
+            if (cfg.clientBg) document.documentElement.style.setProperty('--bg-sand', cfg.clientBg);
+            if (cfg.clientCard) document.documentElement.style.setProperty('--card-bg', cfg.clientCard);
+            if (cfg.clientDark) document.documentElement.style.setProperty('--dark-text', cfg.clientDark);
+
+            if (cfg.seoTitle) document.title = cfg.seoTitle;
+            const metaDesc = document.querySelector('meta[name="description"]');
+            if (metaDesc && cfg.seoDesc) metaDesc.setAttribute('content', cfg.seoDesc);
+
+            const waClean = String(cfg.whatsapp || '5579988450258').replace(/\D/g, '');
+            const waDefaultUrl = `https://api.whatsapp.com/send?phone=${waClean}&text=${encodeURIComponent(cfg.waDefaultMsg || 'Olá! Gostaria de agendar um horário.')}`;
+            if (cfg.maintenanceMode) {
+                document.getElementById('mnt-brand').textContent = cfg.brandName || 'Lane Alves';
+                document.getElementById('mnt-msg').textContent = cfg.maintenanceMsg || 'Voltamos em breve!';
+                document.getElementById('mnt-wa').href = waDefaultUrl;
+                document.getElementById('maintenance-screen').classList.remove('hidden');
+            } else {
+                document.getElementById('maintenance-screen').classList.add('hidden');
+            }
+
+            const promoBar = document.getElementById('promo-bar');
+            if (cfg.showPromo === false || !cfg.promoBanner) {
+                promoBar.classList.add('hidden');
+            } else {
+                promoBar.classList.remove('hidden');
+                document.getElementById('promo-text').textContent = cfg.promoBanner;
+            }
+
+            const initials = (cfg.brandName || 'LA').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+            document.getElementById('header-logo-fallback').textContent = initials;
+            document.getElementById('footer-logo-fallback').textContent = initials;
+            document.getElementById('header-brand-name').textContent = cfg.brandName || 'Lane Alves';
+            document.getElementById('header-brand-sub').textContent = cfg.brandSub || 'Estética e Massoterapia';
+            document.getElementById('footer-brand-name').textContent = cfg.brandName || 'Lane Alves';
+            document.getElementById('footer-brand-sub').textContent = cfg.brandSub || 'Estética e Massoterapia';
+            document.getElementById('about-title').textContent = cfg.brandName || 'Lane Alves Estética';
+            document.getElementById('hero-hours').textContent = cfg.hoursShort || 'Seg–Sex 09h às 19h • Sáb 09h às 13h';
+            document.getElementById('hero-desc').textContent = cfg.heroDesc || defaultConfig.heroDesc;
+            document.getElementById('about-text').textContent = cfg.aboutText || defaultConfig.aboutText;
+            document.getElementById('footer-address').textContent = cfg.address || defaultConfig.address;
+            document.getElementById('footer-hours').textContent = cfg.hoursShort || defaultConfig.hoursShort;
+            document.getElementById('footer-pix').textContent = cfg.pixKey || 'A enviar no WhatsApp';
+            document.getElementById('footer-wa-text').textContent = waClean;
+            document.getElementById('footer-maps').href = cfg.mapsUrl || '#';
+            document.getElementById('cancel-policy-view').textContent = cfg.cancelPolicy || '';
+
+            const igBtn = document.getElementById('footer-ig');
+            if (cfg.instagram && cfg.instagram.trim()) {
+                const igVal = cfg.instagram.trim();
+                igBtn.href = igVal.startsWith('http') ? igVal : `https://instagram.com/${igVal.replace('@', '')}`;
+                igBtn.classList.remove('hidden');
+            } else {
+                igBtn.classList.add('hidden');
+            }
+
+            const waFloat = document.getElementById('wa-float-btn');
+            waFloat.href = waDefaultUrl;
+            waFloat.classList.toggle('hidden', cfg.showWaFloat === false);
+
+            applyLogoUnique('header-logo-frame', 'header-logo-fallback', media.logo || '');
+            applyLogoUnique('footer-logo-frame', 'footer-logo-fallback', media.logo || '');
+            if (media.hero) document.getElementById('hero-photo').src = media.hero;
+            if (media.about) document.getElementById('about-photo').src = media.about;
+
+            const activeServices = (cfg.services || defaultConfig.services).filter(s => s.active !== false);
+            document.getElementById('services-grid').innerHTML = activeServices.map(s => {
+                const photo = media[s.photoKey] || s.defaultPhoto;
+                return `
+                <article class="boutique-card rounded-[1.75rem] overflow-hidden flex flex-col">
+                    <div class="relative aspect-[16/10] bg-[#EFE6DA] overflow-hidden">
+                        <img src="${photo}" alt="${s.title}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                            <span class="px-3 py-1 rounded-full bg-white/90 text-[#2C2122] text-[10px] font-bold uppercase tracking-wider">${s.category || 'Estética'}</span>
+                            ${s.badge ? `<span class="px-3 py-1 rounded-full bg-[#C6A467] text-white text-[10px] font-bold uppercase tracking-wider">${s.badge}</span>` : ''}
                         </div>
-                        <button onclick="removeService(${idx})" class="text-rose-600 font-bold cursor-pointer">Excluir</button>
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-6 gap-2.5">
-                        <input type="text" value="${s.title || ''}" oninput="siteConfig.services[${idx}].title=this.value" placeholder="Nome" class="sm:col-span-2 bg-white border border-[#E9DDD0] rounded-lg px-3 py-2">
-                        <select onchange="siteConfig.services[${idx}].category=this.value" class="bg-white border border-[#E9DDD0] rounded-lg px-3 py-2">
-                            <option value="Corporal" ${s.category==='Corporal'?'selected':''}>Corporal</option>
-                            <option value="Facial" ${s.category==='Facial'?'selected':''}>Facial</option>
-                            <option value="Combo" ${s.category==='Combo'?'selected':''}>Combo</option>
-                        </select>
-                        <input type="text" value="${s.duration || ''}" oninput="siteConfig.services[${idx}].duration=this.value" placeholder="Duração" class="bg-white border border-[#E9DDD0] rounded-lg px-3 py-2">
-                        <input type="text" value="${s.price || ''}" oninput="siteConfig.services[${idx}].price=this.value" placeholder="Preço (R$)" class="bg-white border border-[#E9DDD0] rounded-lg px-3 py-2">
-                        <input type="text" value="${s.badge || ''}" oninput="siteConfig.services[${idx}].badge=this.value" placeholder="Selo (ex: Promo)" class="bg-white border border-[#E9DDD0] rounded-lg px-3 py-2">
+                    <div class="p-6 flex-1 flex flex-col gap-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <h3 class="serif font-bold text-2xl sm:text-3xl leading-tight">${s.title}</h3>
+                            ${s.price ? `<span class="text-sm font-bold text-[#C77C84] shrink-0">${s.price}</span>` : ''}
+                        </div>
+                        <p class="text-xs sm:text-sm text-[#7A6768] leading-relaxed">${s.desc || ''}</p>
+                        ${s.benefits ? `<p class="text-[11px] text-[#5E4E4F]"><strong>Benefícios:</strong> ${s.benefits}</p>` : ''}
+                        ${s.contra ? `<p class="text-[11px] text-[#8E6A6E]"><strong>Cuidados:</strong> ${s.contra}</p>` : ''}
+                        <div class="mt-auto pt-3 border-t border-[#E9DDD0] flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-semibold text-[#7A6768] inline-flex items-center gap-1">
+                                <i data-lucide="clock" class="w-3.5 h-3.5 text-[#C6A467]"></i> ${s.duration || '60 min'}
+                            </span>
+                            <button onclick="selecionarServico('${s.title.replace(/'/g, "\\'")}')" class="btn-outline-gold px-4 py-2 rounded-full text-xs font-bold cursor-pointer">
+                                Agendar
+                            </button>
+                        </div>
                     </div>
-                    <textarea rows="2" oninput="siteConfig.services[${idx}].desc=this.value" placeholder="Descrição principal do procedimento" class="w-full bg-white border border-[#E9DDD0] rounded-lg px-3 py-2">${s.desc || ''}</textarea>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        <input type="text" value="${s.benefits || ''}" oninput="siteConfig.services[${idx}].benefits=this.value" placeholder="Benefícios" class="bg-white border border-[#E9DDD0] rounded-lg px-3 py-2">
-                        <input type="text" value="${s.contra || ''}" oninput="siteConfig.services[${idx}].contra=this.value" placeholder="Contraindicações / Cuidados" class="bg-white border border-[#E9DDD0] rounded-lg px-3 py-2">
-                    </div>
-                </div>`).join('');
-        }
-        function addNewService() {
-            siteConfig.services.push({ id: 'srv-' + Date.now(), category: 'Corporal', title: 'Novo Procedimento', duration: '60 min', price: '', badge: '', active: true, benefits: '', contra: '', desc: 'Descrição do procedimento...', photoKey: 'srv_' + Date.now(), defaultPhoto: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=700&q=80' });
-            renderServicesEditor(); renderMediaCards();
-        }
-        function removeService(idx) {
-            if (!confirm('Remover este procedimento?')) return;
-            siteConfig.services.splice(idx, 1); renderServicesEditor(); renderMediaCards();
-        }
-        function saveServices() { persistConfig(); toast('Procedimentos salvos!'); renderCharts(); }
+                </article>`;
+            }).join('');
 
-        function renderExtrasEditor() {
-            const tList = siteConfig.testimonials || defaultConfig.testimonials;
-            const fList = siteConfig.faqs || defaultConfig.faqs;
-            siteConfig.testimonials = tList; siteConfig.faqs = fList;
-            document.getElementById('testimonials-editor').innerHTML = tList.map((t, i) => `
-                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 bg-[#FAF5EE] p-3 rounded-xl border border-[#E9DDD0]">
-                    <input type="text" value="${t.author || ''}" oninput="siteConfig.testimonials[${i}].author=this.value" placeholder="Nome / Bairro" class="sm:col-span-3 bg-white border border-[#E9DDD0] rounded-lg px-2.5 py-1.5">
-                    <select onchange="siteConfig.testimonials[${i}].rating=Number(this.value)" class="sm:col-span-2 bg-white border border-[#E9DDD0] rounded-lg px-2 py-1.5">
-                        <option value="5" ${(t.rating||5)==5?'selected':''}>5 ★</option>
-                        <option value="4" ${(t.rating||5)==4?'selected':''}>4 ★</option>
-                        <option value="3" ${(t.rating||5)==3?'selected':''}>3 ★</option>
-                        <option value="2" ${(t.rating||5)==2?'selected':''}>2 ★</option>
-                        <option value="1" ${(t.rating||5)==1?'selected':''}>1 ★</option>
-                    </select>
-                    <input type="text" value="${t.text || ''}" oninput="siteConfig.testimonials[${i}].text=this.value" placeholder="Depoimento" class="sm:col-span-6 bg-white border border-[#E9DDD0] rounded-lg px-2.5 py-1.5">
-                    <button onclick="siteConfig.testimonials.splice(${i},1);renderExtrasEditor()" class="text-rose-600 font-bold cursor-pointer">✕</button>
-                </div>`).join('');
-            document.getElementById('faq-editor').innerHTML = fList.map((f, i) => `
-                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 bg-[#FAF5EE] p-3 rounded-xl border border-[#E9DDD0]">
-                    <input type="text" value="${f.q}" oninput="siteConfig.faqs[${i}].q=this.value" placeholder="Pergunta" class="sm:col-span-4 bg-white border border-[#E9DDD0] rounded-lg px-2.5 py-1.5">
-                    <input type="text" value="${f.a}" oninput="siteConfig.faqs[${i}].a=this.value" placeholder="Resposta" class="sm:col-span-7 bg-white border border-[#E9DDD0] rounded-lg px-2.5 py-1.5">
-                    <button onclick="siteConfig.faqs.splice(${i},1);renderExtrasEditor()" class="text-rose-600 font-bold cursor-pointer">✕</button>
-                </div>`).join('');
-        }
-        function addTestimonial() { siteConfig.testimonials.push({ author: 'Cliente', text: 'Adorei o atendimento!', rating: 5 }); renderExtrasEditor(); }
-        function addFaq() { siteConfig.faqs.push({ q: 'Nova pergunta?', a: 'Resposta aqui.' }); renderExtrasEditor(); }
-        function saveExtras() { persistConfig(); toast('Depoimentos e FAQ salvos!'); }
+            document.getElementById('ag-servico').innerHTML = activeServices.map(s => `<option value="${s.title}">${s.title}${s.price ? ' — ' + s.price : ''}</option>`).join('');
 
-        function saveSchedule() {
-            const parse = (id) => document.getElementById(id).value.split(',').map(x => x.trim()).filter(Boolean);
-            siteConfig.schedule = { 'Manhã': parse('sch-manha'), 'Tarde': parse('sch-tarde'), 'Sábado': parse('sch-sabado') };
-            persistConfig(); toast('Horários atualizados!');
+            renderTestimonials();
+
+            document.getElementById('faq-list').innerHTML = (cfg.faqs || defaultConfig.faqs).map(f => `
+                <details class="boutique-card rounded-2xl p-5 group">
+                    <summary class="font-bold text-sm cursor-pointer flex items-center justify-between gap-2 list-none">
+                        <span>${f.q}</span>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-[#C6A467] group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <p class="text-xs sm:text-sm text-[#7A6768] mt-3 leading-relaxed">${f.a}</p>
+                </details>`).join('');
+
+            renderHorarios();
+            if (window.lucide) lucide.createIcons();
         }
-        function resetAllConfig() {
-            if (!confirm('Restaurar tudo para o padrão original?')) return;
-            localStorage.removeItem(CONFIG_KEY); localStorage.removeItem(MEDIA_KEY);
-            siteConfig = JSON.parse(JSON.stringify(defaultConfig)); loadAll();
-            toast('Padrão restaurado.');
+
+        function renderHorarios() {
+            const turno = document.getElementById('ag-turno').value || 'Manhã';
+            const lista = (cfg.schedule && cfg.schedule[turno]) || defaultConfig.schedule[turno] || ['09:00', '10:00'];
+            document.getElementById('ag-horario').innerHTML = lista.map(h => `<option value="${h}">${h}</option>`).join('');
         }
-        function exportBackup() {
-            const blob = new Blob([JSON.stringify({ config: siteConfig, agendamentos }, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a'); a.href = url; a.download = 'backup-lane-alves.json'; a.click();
-            URL.revokeObjectURL(url);
+
+        function selecionarServico(nome) {
+            const sel = document.getElementById('ag-servico');
+            sel.value = nome;
+            document.getElementById('agendar').scrollIntoView({ behavior: 'smooth' });
         }
-        function importBackup(input) {
-            const file = input.files && input.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                try {
-                    const data = JSON.parse(e.target.result);
-                    if (data.config) { siteConfig = { ...defaultConfig, ...data.config }; persistConfig(); }
-                    if (Array.isArray(data.agendamentos)) { agendamentos = data.agendamentos; localStorage.setItem('lane_agendamentos', JSON.stringify(agendamentos)); }
-                    loadAll();
-                    toast('Backup restaurado com sucesso!');
-                } catch (err) { toast('Arquivo de backup inválido.', true); }
+
+        function enviarAgendamento() {
+            const primeiraVezInput = document.querySelector('input[name="ag-primeira-vez"]:checked');
+            const item = {
+                id: Date.now().toString(),
+                nome: document.getElementById('ag-nome').value.trim(),
+                telefone: document.getElementById('ag-tel').value.trim(),
+                primeiraVez: primeiraVezInput ? primeiraVezInput.value : 'Não informado',
+                servicos: document.getElementById('ag-servico').value,
+                pagamento: document.getElementById('ag-pag').value,
+                dia: document.getElementById('ag-dia').value || 'A combinar',
+                turno: document.getElementById('ag-turno').value,
+                horario: document.getElementById('ag-horario').value,
+                objetivo: document.getElementById('ag-objetivo').value.trim() || 'Não informado',
+                alergia: document.getElementById('ag-alergia').value,
+                gestante: document.getElementById('ag-gestante').value,
+                status: 'Novo Agendamento',
+                criadoEm: new Date().toLocaleString('pt-BR')
             };
-            reader.readAsText(file);
-        }
-        function exportCSV() {
-            if (!agendamentos.length) { toast('Nenhum agendamento para exportar.', true); return; }
-            const headers = ['Nome', 'WhatsApp', 'PrimeiraVez', 'Servico', 'Dia', 'Turno', 'Horario', 'Pagamento', 'Status', 'Observacoes'];
-            const rows = agendamentos.map(a => [a.nome, a.telefone, a.primeiraVez || 'Não informado', a.servicos, a.dia, a.turno, a.horario, a.pagamento, a.status, a.notes || ''].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
-            const csv = [headers.join(','), ...rows].join('\n');
-            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a'); a.href = url; a.download = 'agendamentos-lane-alves.csv'; a.click();
-            URL.revokeObjectURL(url);
-            toast('Planilha CSV exportada!');
-        }
 
-        function renderCharts() {
-            const srvCounts = {};
-            const payCounts = { 'Pix': 0, 'Cartão de Crédito': 0, 'Cartão de Débito': 0 };
-            if (!agendamentos.length) siteConfig.services.forEach(s => srvCounts[s.title] = 0);
-            else agendamentos.forEach(a => {
-                srvCounts[a.servicos || 'Outro'] = (srvCounts[a.servicos || 'Outro'] || 0) + 1;
-                payCounts[a.pagamento || 'Pix'] = (payCounts[a.pagamento || 'Pix'] || 0) + 1;
-            });
-            const accent = siteConfig.adminAccent || '#C77C84';
-            const sidebar = siteConfig.adminSidebar || '#2C2122';
+            const list = JSON.parse(localStorage.getItem('lane_agendamentos') || '[]');
+            list.unshift(item);
+            localStorage.setItem('lane_agendamentos', JSON.stringify(list));
 
-            if (chartServices) chartServices.destroy();
-            const ctxSrv = document.getElementById('chart-services').getContext('2d');
-            const grad = ctxSrv.createLinearGradient(0, 0, 0, 240);
-            grad.addColorStop(0, accent);
-            grad.addColorStop(1, accent + '66');
-            chartServices = new Chart(ctxSrv, {
-                type: 'bar',
-                data: { labels: Object.keys(srvCounts), datasets: [{ label: 'Agendamentos', data: Object.values(srvCounts), backgroundColor: grad, borderRadius: 10, borderSkipped: false, maxBarThickness: 42 }] },
-                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { backgroundColor: sidebar, padding: 10, cornerRadius: 8 } }, scales: { x: { grid: { display: false } }, y: { beginAtZero: true, ticks: { stepSize: 1 }, grid: { color: '#F0EBE3' } } } }
-            });
+            const waClean = String(cfg.whatsapp || '5579988450258').replace(/\D/g, '');
+            const msg = `Olá! Gostaria de confirmar meu agendamento na *${cfg.brandName}*:\n\n` +
+                `*Nome:* ${item.nome}\n` +
+                `*WhatsApp:* ${item.telefone}\n` +
+                `*Primeira vez?:* ${item.primeiraVez}\n` +
+                `*Procedimento:* ${item.servicos}\n` +
+                `*Dia:* ${item.dia} • ${item.turno} (${item.horario})\n` +
+                `*Pagamento:* ${item.pagamento}\n` +
+                `*Objetivo:* ${item.objetivo}\n` +
+                `*Alergia:* ${item.alergia} | *Gestante/Pós:* ${item.gestante}`;
 
-            if (chartPayments) chartPayments.destroy();
-            chartPayments = new Chart(document.getElementById('chart-payments'), {
-                type: 'doughnut',
-                data: { labels: Object.keys(payCounts), datasets: [{ data: Object.values(payCounts), backgroundColor: ['#C6A467', accent, sidebar], borderWidth: 3, borderColor: '#FFFFFF', hoverOffset: 8 }] },
-                options: { responsive: true, maintainAspectRatio: false, cutout: '64%', plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, padding: 16 } }, tooltip: { backgroundColor: sidebar, padding: 10, cornerRadius: 8 } } }
-            });
+            window.open(`https://api.whatsapp.com/send?phone=${waClean}&text=${encodeURIComponent(msg)}`, '_blank');
         }
 
-        function openClientModal(id) {
-            const a = agendamentos.find(x => String(x.id) === String(id));
-            if (!a) return;
-            currentClientId = a.id;
-            const cleanPhone = String(a.telefone || '').replace(/\D/g, '');
-            document.getElementById('cm-nome').textContent = a.nome || 'Sem nome';
-            document.getElementById('cm-sub').textContent = `Status: ${a.status || 'Novo Agendamento'}`;
-            document.getElementById('cm-tel').textContent = a.telefone || '—';
-            document.getElementById('cm-pag').textContent = a.pagamento || 'Pix';
-            document.getElementById('cm-srv').textContent = a.servicos || '—';
-            document.getElementById('cm-agenda').textContent = `${a.dia || 'Qualquer dia'} • ${a.turno || ''} ${a.horario || ''}`;
-            document.getElementById('cm-primeira').textContent = a.primeiraVez || 'Não informado';
-            document.getElementById('cm-pre').textContent = `Objetivo: ${a.objetivo || '—'} | Alergia: ${a.alergia || 'Não'} | Gestante/Pós: ${a.gestante || 'Não'}`;
-            document.getElementById('cm-notes').value = a.notes || '';
-            document.getElementById('cm-wa-btn').href = `https://api.whatsapp.com/send?phone=55${cleanPhone}&text=${encodeURIComponent(`Olá, ${a.nome}! Aqui é da ${siteConfig.brandName} sobre seu agendamento de ${a.servicos}.`)}`;
-            document.getElementById('client-modal').classList.remove('hidden');
-            if (window.lucide) lucide.createIcons();
-        }
-        function closeClientModal() { document.getElementById('client-modal').classList.add('hidden'); currentClientId = null; }
-        function saveClientNotes() {
-            const a = agendamentos.find(x => String(x.id) === String(currentClientId));
-            if (!a) return;
-            a.notes = document.getElementById('cm-notes').value.trim();
-            localStorage.setItem('lane_agendamentos', JSON.stringify(agendamentos));
-            toast('Observações da cliente salvas!');
-            closeClientModal();
-            renderAgendamentos();
-        }
-
-        function renderAgendamentos() {
-            document.getElementById('kpi-total').textContent = agendamentos.length;
-            document.getElementById('kpi-novos').textContent = agendamentos.filter(a => a.status === 'Novo Agendamento' || !a.status).length;
-            document.getElementById('kpi-confirmados').textContent = agendamentos.filter(a => a.status === 'Confirmado').length;
-            const q = (document.getElementById('search-ag')?.value || '').toLowerCase();
-            const st = document.getElementById('filter-ag-status')?.value || 'todos';
-            const filtered = agendamentos.filter(a => {
-                const matchSt = st === 'todos' || (a.status || 'Novo Agendamento') === st;
-                const matchQ = !q || (a.nome || '').toLowerCase().includes(q) || (a.servicos || '').toLowerCase().includes(q) || (a.telefone || '').includes(q);
-                return matchSt && matchQ;
-            });
-
-            document.getElementById('dashboard-table-body').innerHTML = !agendamentos.length
-                ? `<tr><td colspan="4" class="py-6 text-center text-[#7A6768]">Nenhum agendamento ainda.</td></tr>`
-                : agendamentos.slice(0, 6).map(a => `
-                    <tr onclick="openClientModal('${a.id}')" class="hover:bg-[#FAF5EE] cursor-pointer">
-                        <td class="py-2.5 pr-2 font-semibold truncate max-w-[90px]">${a.nome}</td>
-                        <td class="py-2.5 px-2 text-[#5E4E4F] truncate max-w-[95px]">${a.servicos}</td>
-                        <td class="py-2.5 px-2 text-[#5E4E4F]">${a.pagamento === 'Cartão de Crédito' ? 'Créd.' : a.pagamento === 'Cartão de Débito' ? 'Déb.' : 'Pix'}</td>
-                        <td class="py-2.5 pl-2 text-right"><span class="px-2 py-0.5 rounded-full text-[9px] font-bold ${a.status === 'Confirmado' ? 'bg-emerald-100 text-emerald-800' : a.status === 'Cancelado' ? 'bg-rose-100 text-rose-800' : 'bg-[#FDF2F5] adm-accent-text'}">${a.status === 'Confirmado' ? 'OK' : a.status === 'Cancelado' ? 'Canc.' : 'Novo'}</span></td>
-                    </tr>`).join('');
-
-            document.getElementById('agendamentos-list').innerHTML = !filtered.length
-                ? `<p class="text-xs text-[#7A6768] text-center py-6">Nenhum agendamento encontrado.</p>`
-                : filtered.map(a => {
-                    const cleanPhone = String(a.telefone || '').replace(/\D/g, '');
-                    const waLink = `https://api.whatsapp.com/send?phone=55${cleanPhone}&text=${encodeURIComponent(`Olá, ${a.nome}! Aqui é da ${siteConfig.brandName} sobre seu agendamento de ${a.servicos}.`)}`;
-                    return `
-                    <div class="bg-[#FAF5EE] border border-[#E9DDD0] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div class="space-y-1 text-xs">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <span class="font-bold text-sm">${a.nome}</span>
-                                <span class="px-2 py-0.5 rounded-full font-bold text-[10px] ${a.status === 'Confirmado' ? 'bg-emerald-100 text-emerald-800' : a.status === 'Cancelado' ? 'bg-rose-100 text-rose-800' : 'bg-[#FDF2F5] adm-accent-text'}">${a.status || 'Novo Agendamento'}</span>
-                                <span class="px-2 py-0.5 rounded-full bg-white border border-[#E9DDD0] font-bold text-[10px]">${a.pagamento}</span>
-                                ${a.primeiraVez ? `<span class="px-2 py-0.5 rounded-full bg-[#F5ECE2] text-[#9E7B41] font-bold text-[10px]">${a.primeiraVez}</span>` : ''}
-                            </div>
-                            <p><strong>WhatsApp:</strong> ${a.telefone} • <strong>Serviço:</strong> ${a.servicos}</p>
-                            <p><strong>Agenda:</strong> ${a.dia || 'Qualquer dia'} • ${a.turno || ''} — ${a.horario || 'Qualquer horário'}</p>
-                            <p class="text-[#7A6768]"><strong>Pré-avaliação:</strong> ${a.objetivo} | Alergia: ${a.alergia} | Gestante/Pós: ${a.gestante}</p>
-                            ${a.notes ? `<p class="text-emerald-700"><strong>Obs.:</strong> ${a.notes}</p>` : ''}
-                        </div>
-                        <div class="flex flex-wrap gap-1.5 shrink-0">
-                            <button onclick="openClientModal('${a.id}')" class="px-3 py-2 rounded-xl bg-white border border-[#E9DDD0] text-xs font-semibold cursor-pointer">Ver Ficha</button>
-                            <a href="${waLink}" target="_blank" class="px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold">WhatsApp</a>
-                            <button onclick="atualizarStatus('${a.id}', 'Confirmado')" class="px-3 py-2 rounded-xl adm-sidebar text-white text-xs font-semibold cursor-pointer">Confirmar</button>
-                            <button onclick="atualizarStatus('${a.id}', 'Concluído')" class="px-3 py-2 rounded-xl bg-sky-600 text-white text-xs font-semibold cursor-pointer">Concluir</button>
-                            <button onclick="atualizarStatus('${a.id}', 'Cancelado')" class="px-3 py-2 rounded-xl bg-amber-100 text-amber-800 text-xs font-semibold cursor-pointer">Cancelar</button>
-                            <button onclick="excluirAgendamento('${a.id}')" class="px-3 py-2 rounded-xl bg-rose-50 text-rose-700 text-xs font-semibold cursor-pointer">Apagar</button>
-                        </div>
-                    </div>`;
-                }).join('');
-        }
-
-        function atualizarStatus(id, st) {
-            const item = agendamentos.find(a => String(a.id) === String(id));
-            if (!item) return;
-            item.status = st;
-            localStorage.setItem('lane_agendamentos', JSON.stringify(agendamentos));
-            renderAgendamentos(); renderCharts();
-            toast(`Status atualizado para "${st}".`);
-        }
-        function excluirAgendamento(id) {
-            if (!confirm('Apagar este agendamento?')) return;
-            agendamentos = agendamentos.filter(a => String(a.id) !== String(id));
-            localStorage.setItem('lane_agendamentos', JSON.stringify(agendamentos));
-            renderAgendamentos(); renderCharts();
-            toast('Agendamento removido.');
-        }
-
-        document.addEventListener('DOMContentLoaded', () => {
-            try {
-                const saved = JSON.parse(localStorage.getItem(CONFIG_KEY) || 'null');
-                if (saved) siteConfig = { ...defaultConfig, ...saved };
-            } catch (e) {}
-            applyAdminColorsToDOM(siteConfig.adminAccent, siteConfig.adminSidebar, siteConfig.adminBg);
-            applyVisualStyles();
-            if (window.lucide) lucide.createIcons();
-        });
+        document.addEventListener('DOMContentLoaded', renderSite);
     </script>
 
-    <!-- FIREBASE AUTH (E-MAIL/SENHA) + FIRESTORE -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-        import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+ <!-- FIREBASE AUTH (E-MAIL/SENHA) + FIRESTORE (COM FOTOS) -->
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyCYFvAzwCigzv-fkiopSRb264RXGTUu-6E",
-            authDomain: "lane-alves-estetica-c0c33.firebaseapp.com",
-            projectId: "lane-alves-estetica-c0c33",
-            storageBucket: "lane-alves-estetica-c0c33.firebasestorage.app",
-            messagingSenderId: "538611469923",
-            appId: "1:538611469923:web:1246c9d5d78f721579b256"
-        };
+    const firebaseConfig = {
+        apiKey: "AIzaSyCYFvAzwCigzv-fkiopSRb264RXGTUu-6E",
+        authDomain: "lane-alves-estetica-c0c33.firebaseapp.com",
+        projectId: "lane-alves-estetica-c0c33",
+        storageBucket: "lane-alves-estetica-c0c33.firebasestorage.app",
+        messagingSenderId: "538611469923",
+        appId: "1:538611469923:web:1246c9d5d78f721579b256"
+    };
 
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
-        const auth = getAuth(app);
-        const configRef = doc(db, "clinica", "config");
-        const bookingsRef = doc(db, "clinica", "agendamentos");
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+    const configRef = doc(db, "clinica", "config");
+    const bookingsRef = doc(db, "clinica", "agendamentos");
+    const mediaRef = doc(db, "clinica", "media");
 
-        let isRemoteUpdate = false;
-        let unsubConfig = null;
-        let unsubBookings = null;
-        const originalSetItem = localStorage.setItem.bind(localStorage);
+    let isRemoteUpdate = false;
+    let unsubConfig = null, unsubBookings = null, unsubMedia = null;
+    const originalSetItem = localStorage.setItem.bind(localStorage);
 
-        window.fazerLogin = async function() {
-            const email = document.getElementById('adm-user').value.trim();
-            const pass = document.getElementById('adm-pass').value.trim();
-            if (!email || !pass) {
-                toast('Preencha e-mail e senha.', true);
-                return;
-            }
-            try {
-                await signInWithEmailAndPassword(auth, email, pass);
-                toast('Login realizado com sucesso!');
-            } catch (err) {
-                toast('E-mail ou senha incorretos no Firebase.', true);
-                console.error(err);
-            }
-        };
+    window.fazerLogin = async function() {
+        const email = document.getElementById('adm-user').value.trim();
+        const pass = document.getElementById('adm-pass').value.trim();
+        if (!email || !pass) { toast('Preencha e-mail e senha.', true); return; }
+        try {
+            await signInWithEmailAndPassword(auth, email, pass);
+            toast('Login realizado com sucesso!');
+        } catch (err) {
+            toast('E-mail ou senha incorretos no Firebase.', true);
+            console.error(err);
+        }
+    };
 
-        window.logout = async function() {
+    window.logout = async function() {
+        if (unsubConfig) unsubConfig();
+        if (unsubBookings) unsubBookings();
+        if (unsubMedia) unsubMedia();
+        await signOut(auth);
+        document.getElementById('admin-app').classList.add('hidden');
+        document.getElementById('login-screen').classList.remove('hidden');
+        if (typeof applyVisualStyles === "function") applyVisualStyles();
+    };
+
+    onAuthStateChanged(auth, (user) => {
+        if (user) {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('admin-app').classList.remove('hidden');
+            if (typeof loadAll === "function") loadAll();
+            if (window.lucide) lucide.createIcons();
+
             if (unsubConfig) unsubConfig();
             if (unsubBookings) unsubBookings();
-            await signOut(auth);
+            if (unsubMedia) unsubMedia();
+
+            unsubConfig = onSnapshot(configRef, (snap) => {
+                if (snap.exists() && snap.data()?.data) {
+                    isRemoteUpdate = true;
+                    originalSetItem("lane_site_config_v2", JSON.stringify(snap.data().data));
+                    isRemoteUpdate = false;
+                    if (typeof loadAll === "function") loadAll();
+                }
+            });
+
+            unsubBookings = onSnapshot(bookingsRef, (snap) => {
+                if (snap.exists() && Array.isArray(snap.data()?.list)) {
+                    isRemoteUpdate = true;
+                    originalSetItem("lane_agendamentos", JSON.stringify(snap.data().list));
+                    isRemoteUpdate = false;
+                    if (typeof renderAgendamentos === "function") renderAgendamentos();
+                    if (typeof renderCharts === "function") renderCharts();
+                }
+            });
+
+            unsubMedia = onSnapshot(mediaRef, (snap) => {
+                if (snap.exists() && snap.data()?.data) {
+                    isRemoteUpdate = true;
+                    originalSetItem("lane_site_media_v1", JSON.stringify(snap.data().data));
+                    isRemoteUpdate = false;
+                    if (typeof renderMediaCards === "function") renderMediaCards();
+                }
+            });
+        } else {
             document.getElementById('admin-app').classList.add('hidden');
             document.getElementById('login-screen').classList.remove('hidden');
-            if (typeof applyVisualStyles === "function") applyVisualStyles();
-        };
+        }
+    });
 
-        onAuthStateChanged(auth, (user) => {
-            if (user) {
-                document.getElementById('login-screen').classList.add('hidden');
-                document.getElementById('admin-app').classList.remove('hidden');
-                if (typeof loadAll === "function") loadAll();
-                if (window.lucide) lucide.createIcons();
+    localStorage.setItem = function(key, value) {
+        originalSetItem(key, value);
+        if (isRemoteUpdate || !auth.currentUser) return;
 
-                if (unsubConfig) unsubConfig();
-                if (unsubBookings) unsubBookings();
-
-                unsubConfig = onSnapshot(configRef, (snap) => {
-                    if (snap.exists() && snap.data()?.data) {
-                        isRemoteUpdate = true;
-                        originalSetItem("lane_site_config_v2", JSON.stringify(snap.data().data));
-                        isRemoteUpdate = false;
-                        if (typeof loadAll === "function") loadAll();
-                    }
-                });
-
-                unsubBookings = onSnapshot(bookingsRef, (snap) => {
-                    if (snap.exists() && Array.isArray(snap.data()?.list)) {
-                        isRemoteUpdate = true;
-                        originalSetItem("lane_agendamentos", JSON.stringify(snap.data().list));
-                        isRemoteUpdate = false;
-                        if (typeof renderAgendamentos === "function") renderAgendamentos();
-                        if (typeof renderCharts === "function") renderCharts();
-                    }
-                });
-            } else {
-                document.getElementById('admin-app').classList.add('hidden');
-                document.getElementById('login-screen').classList.remove('hidden');
-            }
-        });
-
-        localStorage.setItem = function(key, value) {
-            originalSetItem(key, value);
-            if (isRemoteUpdate || !auth.currentUser) return;
-
-            if (key === "lane_site_config_v2") {
-                setDoc(configRef, { data: JSON.parse(value) }, { merge: true }).catch(console.error);
-            }
-            if (key === "lane_agendamentos") {
-                setDoc(bookingsRef, { list: JSON.parse(value) }).catch(console.error);
-            }
-        };
-    </script>
+        if (key === "lane_site_config_v2") {
+            setDoc(configRef, { data: JSON.parse(value) }, { merge: true }).catch(console.error);
+        }
+        if (key === "lane_agendamentos") {
+            setDoc(bookingsRef, { list: JSON.parse(value) }).catch(console.error);
+        }
+        if (key === "lane_site_media_v1") {
+            setDoc(mediaRef, { data: JSON.parse(value) }).catch((e) => {
+                toast('Foto muito pesada para o banco (limite de 1 MB). Use um link externo.', true);
+                console.error(e);
+            });
+        }
+    };
+</script>
 </body>
 </html>
